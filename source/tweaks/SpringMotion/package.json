@@ -1,0 +1,25 @@
+{
+  "id": "com.houdini27.springmotion",
+  "name": "SpringMotion",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Animations",
+  "description": "Adjusts Home Screen icon and folder animation speed on supported SpringBoard layer views.",
+  "prefs": [
+    {
+      "key": "speed",
+      "title": "Animation speed",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.5,
+      "max": 2,
+      "step": 0.1
+    },
+    {
+      "key": "disableBounce",
+      "title": "Reduce icon bounce",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}
