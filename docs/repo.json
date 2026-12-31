@@ -352,7 +352,7 @@
    "description": "Toolbar visibility preferences for Safari; private toolbar selectors are version-dependent.",
    "section": "Safari",
    "file": "packages/com.houdini27.safariplus-1.0.json",
-   "sha256": "20913fae2d092dff1d745ba327778b9431940f8a20d195a24ec1a5f1939fe83a"
+   "sha256": "5b9eb30e39587f9061d102715ab30ff0a7b848ef7db1f454eb0a77f1b1b216e6"
   },
   {
    "id": "com.houdini27.settingsplus",
@@ -362,7 +362,7 @@
    "description": "Hides selected Settings sections by matching their visible titles.",
    "section": "Settings",
    "file": "packages/com.houdini27.settingsplus-1.0.json",
-   "sha256": "454d1b425988f3ced1442d235305098f87432c21340bb4def1d650f65d1db36d"
+   "sha256": "0ff840a2818ea27bea1013192e53fb7b0ed5675aa6ebf5ddf263cf47915be99f"
   },
   {
    "id": "com.houdini27.settingsx",
@@ -372,7 +372,7 @@
    "description": "Customize Settings cell corner radius and separators on recognized cells.",
    "section": "Settings",
    "file": "packages/com.houdini27.settingsx-1.0.json",
-   "sha256": "a1c87223bdf6b3972029cb6f24b77dd8d7fb51b20ecb2749e3e3e3601d0ced0d"
+   "sha256": "b90d3c5a691a574174ff4f2d991390c8a13dd11ddf2848fd55c06e371c06e1ab"
   },
   {
    "id": "com.houdini27.springmotion",
