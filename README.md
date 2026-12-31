@@ -25,7 +25,7 @@ App-specific packages:
 
 This source is experimental on iOS 27. Private SpringBoard class names and selectors can change between builds. A tweak appearing in the source does not mean its target class exists on every device.
 
-The stability pass removed repeated background polling from the folder, dock, icon, lock-screen, volume and related view tweaks. Those tweaks now apply when their target views lay out or when preferences change.
+The stability pass removed repeated background polling from folder, dock, icon, lock-screen, volume and related view tweaks. Those tweaks now apply when their target views lay out or when preferences change.
 
 **Temporarily disabled for safety:**
 - **MobileGoose** — removed its custom overlay window and global `UIWindow sendEvent:` hook, which could intercept unrelated touches.
@@ -41,7 +41,7 @@ The stability pass removed repeated background polling from the folder, dock, ic
 
 ## Solo port scope
 
-The original Solo is a full Home Screen redesign with a vertical dock, carousel, widgets, clock, media and shortcut pages. Its original implementation is not part of this JavaScript source. This source includes a conservative Solo-inspired dock styling port only; it does not claim to reproduce the carousel, widgets, vertical dock controller or original unlock/page animations. [Official Solo feature listing](https://havoc.app/package/solo).
+The original Solo is a full Home Screen redesign with a vertical dock, carousel, widgets, clock, media and shortcut pages. Its original implementation is not part of this JavaScript source. This source includes a conservative Solo-inspired dock styling port only; it does not reproduce the carousel, widgets, vertical dock controller or original unlock/page animations. [Official Solo feature listing](https://havoc.app/package/solo).
 
 ## Other compatibility notes
 
