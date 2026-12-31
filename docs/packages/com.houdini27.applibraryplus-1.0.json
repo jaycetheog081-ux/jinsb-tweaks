@@ -1,0 +1,26 @@
+{
+ "id": "com.houdini27.applibraryplus",
+ "name": "AppLibraryPlus",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Tune App Library background and search presentation where supported.",
+ "section": "SpringBoard",
+ "prefs": [
+  {
+   "key": "opacity",
+   "title": "Background opacity",
+   "kind": "slider",
+   "default": 0.9,
+   "min": 0.2,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "key": "hideSearch",
+   "title": "Hide search field",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// AppLibraryPlus — guarded UIKit/SpringBoard styling hooks for iOS 27.\nlet enabled=true;const saved=[];const targets=[\"SBAppLibraryView\",\"SBAppLibrarySearchView\"];\nfunction remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let alpha=1,radius=0,scale=1;try{alpha=Number(v.alpha());}catch(e){}try{radius=Number(v.layer().cornerRadius());}catch(e){}try{scale=Number(v.transform().a());}catch(e){}saved.push({view:v,alpha,radius,scale});}\nfunction restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.alpha);x.view.layer().setCornerRadius_(x.radius);x.view.setTransform_(CGAffineTransformMakeScale(x.scale,x.scale));}catch(e){}}saved.length=0;}\nfunction apply(){if(!enabled)return;for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);const l=v.layer();\nv.setAlpha_(Math.max(.2,Math.min(1,Number(pref(\"opacity\"))||.9)));\n}catch(e){}}}}\nfor(const n of targets){try{if(cls(n))hook(n,\"layoutSubviews\",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}\ntry{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}\n"
+}

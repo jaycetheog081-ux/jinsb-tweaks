@@ -25,6 +25,16 @@
    "sha256": "39cbdff4e2568e7bb585d7898a4504d8eae079fddd36ce5c235f4a29a0de5bcf"
   },
   {
+   "id": "com.houdini27.applibraryplus",
+   "name": "AppLibraryPlus",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Tune App Library background and search presentation where supported.",
+   "section": "SpringBoard",
+   "file": "packages/com.houdini27.applibraryplus-1.0.json",
+   "sha256": "639c318082b395fb2d264e72c914fe45bbb84ccdac2135de37a9a2678f14bbac"
+  },
+  {
    "id": "com.houdini27.batterypill",
    "name": "BatteryPill",
    "version": "1.0",
@@ -78,6 +88,16 @@
    "icon": "icons/com.houdini27.cleanlabels.png"
   },
   {
+   "id": "com.houdini27.controlx",
+   "name": "ControlX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Advanced Control Center module styling: opacity, radius, spacing and label visibility.",
+   "section": "Control Center",
+   "file": "packages/com.houdini27.controlx-1.0.json",
+   "sha256": "8ecb9f95db20cdd3b4945e4feccdf3d19ae73f881e6358aae41cf75e7b8f993e"
+  },
+  {
    "id": "com.houdini27.dock5",
    "name": "Dock5",
    "version": "1.0",
@@ -97,6 +117,16 @@
    "file": "packages/com.houdini27.dockcustomizer-1.0.json",
    "sha256": "2582541285c2b686e57ccddbfd1a857189f12e95a09d5f6ed36eb6972ce7f2c9",
    "icon": "icons/com.houdini27.dockcustomizer.png"
+  },
+  {
+   "id": "com.houdini27.dockglass",
+   "name": "DockGlass",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customize dock transparency, blur presentation and corner radius.",
+   "section": "SpringBoard",
+   "file": "packages/com.houdini27.dockglass-1.0.json",
+   "sha256": "342f5ad5587680ad64cfaf84cf7f0decabe719c075702ead8cec0e54559ab81f"
   },
   {
    "id": "com.houdini27.ersatz",
@@ -149,6 +179,16 @@
    "section": "SpringBoard",
    "file": "packages/com.houdini27.ghosticons-1.0.json",
    "sha256": "360d209976ee79495517c2b7d7e2c93e0db01b35fd36cbfded0f792729417f38"
+  },
+  {
+   "id": "com.houdini27.gridmaster",
+   "name": "GridMaster",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjust Home Screen icon grid spacing and layout margins on supported icon lists.",
+   "section": "SpringBoard",
+   "file": "packages/com.houdini27.gridmaster-1.0.json",
+   "sha256": "5355bd3389aa28466942d5d57e885990d0c1639c87fb4b34e31d3aa9061f810f"
   },
   {
    "id": "com.houdini27.iconshapes",
