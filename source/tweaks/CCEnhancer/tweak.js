@@ -23,4 +23,4 @@ function apply() {
   }
 }
 for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}
-apply(); every(2,apply); onPrefs(()=>{restore();apply();}); onSwitch(s=>{enabled=s;if(s)apply();else restore();});
+apply(); onPrefs(()=>{restore();apply();}); onSwitch(s=>{enabled=s;if(s)apply();else restore();});
