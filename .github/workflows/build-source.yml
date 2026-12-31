@@ -5,6 +5,9 @@ on:
       - "source/**"
       - ".github/workflows/build-source.yml"
   workflow_dispatch:
+concurrency:
+  group: build-source-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
