@@ -1,5 +1,5 @@
 {
   "name": "Houdini27 Tweaks",
-  "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks. Includes SquareLock for squared lock-screen presentation and dismissal edges.",
+  "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks. Includes SquareLock for squared lock-screen presentation and dismissal edges, plus an experimental Drift-inspired dock effects adaptation.",
   "icon": "icon.png"
 }
