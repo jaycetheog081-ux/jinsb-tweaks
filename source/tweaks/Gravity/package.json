@@ -1,10 +1,10 @@
 {
   "id": "com.houdini27.gravity",
   "name": "Gravity",
-  "version": "1.0",
+  "version": "1.1",
   "author": "Houdini27",
   "section": "Home Screen",
-  "description": "Shake to make Home Screen icons drop with a simple gravity-style animation. Shake again to restore them. Conservative transform-only implementation.",
+  "description": "Temporarily disabled: the original shake hook caused SpringBoard to respring on iOS 27. Do not enable until a safe motion-event trigger is verified.",
   "prefs": [
     {
       "key": "dropDistance",
