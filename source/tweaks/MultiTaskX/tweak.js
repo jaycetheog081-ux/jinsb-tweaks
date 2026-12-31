@@ -1,7 +1,7 @@
-// MultiTaskX: conservative styling for recognized iOS views only.
-let enabled=true,saved=[];const targets=["SBAppSwitcherSnapshotView","SBAppLayout"];
-function apply(){if(!enabled)return;for(const n of targets){let a;try{a=views(n);}catch(e){continue;}if(!a)continue;for(let i=0;i<a.length;i++){const v=a[i];try{if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,a:Number(v.alpha()),r:Number(v.layer().cornerRadius())});v.setAlpha_(Math.max(.2,Math.min(1,Number(pref("opacity"))||1)));v.layer().setCornerRadius_(Math.max(0,Math.min(50,Number(pref("radius"))||20)));v.layer().setMasksToBounds_(true);}catch(e){}}}}
-function restore(){for(const x of saved){try{x.v.setAlpha_(x.a);x.v.layer().setCornerRadius_(x.r);}catch(e){}}saved=[];}
-for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.03,apply);return r;});}catch(e){}}
-try{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}
-// Unverified battery and keyboard APIs are not called.
+// MultiTaskX — style visible app-switcher card containers.
+let enabled=true,saved=[];const targets=["SBAppSwitcherSnapshotView","SBFluidSwitcherItemContainer","SBDeckSwitcherItemContainer"];
+function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let a=1,r=0,m=false,t=[1,0,0,1,0,0];try{a=Number(v.alpha())}catch(e){}try{r=Number(v.layer().cornerRadius())}catch(e){}try{m=!!v.layer().masksToBounds()}catch(e){}try{t=v.transform()}catch(e){}saved.push({v,a,r,m,t});}
+function restore(){for(const x of saved){try{x.v.setAlpha_(x.a);x.v.layer().setCornerRadius_(x.r);x.v.layer().setMasksToBounds_(x.m);x.v.setTransform_(x.t)}catch(e){}}saved=[];}
+function apply(){if(!enabled)return;const a=Math.max(.3,Math.min(1,Number(pref("opacity"))||1)),r=Math.max(0,Math.min(50,Number(pref("radius"))||24)),z=Math.max(.7,Math.min(1.15,Number(pref("scale"))||1));for(const n of targets){let list=[];try{list=views(n)||[]}catch(e){}for(const v of list){try{remember(v);v.setAlpha_(a);v.layer().setCornerRadius_(r);v.layer().setMasksToBounds_(true);v.setTransform_([z,0,0,z,0,0])}catch(e){}}}}
+for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}
+apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
