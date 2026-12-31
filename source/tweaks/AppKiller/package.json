@@ -5,18 +5,5 @@
   "author": "Houdini27",
   "section": "App Switcher",
   "description": "Disabled placeholder: a safe close-all implementation requires a verified iOS 27 app-dismissal API. No apps are terminated.",
-  "prefs": [
-    {
-      "key": "closeAllEnabled",
-      "title": "Enable close-all action",
-      "kind": "switch",
-      "default": true
-    },
-    {
-      "key": "excludeCurrent",
-      "title": "Keep current app open",
-      "kind": "switch",
-      "default": true
-    }
-  ]
+  "prefs": []
 }
