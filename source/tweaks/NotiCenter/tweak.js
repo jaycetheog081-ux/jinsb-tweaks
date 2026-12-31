@@ -1,7 +1,7 @@
-// NotiCenter — guarded styling hooks; unsupported selectors are skipped.
-let enabled=true;const saved=[];const targets=["NCNotificationView","NCNotificationListView"];
-function remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let alpha=1,radius=0;try{alpha=Number(v.alpha());}catch(e){}try{radius=Number(v.layer().cornerRadius());}catch(e){}saved.push({view:v,alpha,radius});}
-function restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.alpha);x.view.layer().setCornerRadius_(x.radius);}catch(e){}}saved.length=0;}
-function apply(){if(!enabled)return;for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);const l=v.layer();v.setAlpha_(Math.max(.2,Math.min(1,Number(pref("opacity"))||1)));l.setCornerRadius_(Math.max(0,Math.min(50,Number(pref("radius"))||20)));l.setMasksToBounds_(true);}catch(e){}}}}
-for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}
+// NotiCenter: conservative styling for recognized iOS views only.
+let enabled=true,saved=[];const targets=["NCNotificationView","NCNotificationListView"];
+function apply(){if(!enabled)return;for(const n of targets){let a;try{a=views(n);}catch(e){continue;}if(!a)continue;for(let i=0;i<a.length;i++){const v=a[i];try{if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,a:Number(v.alpha()),r:Number(v.layer().cornerRadius())});v.setAlpha_(Math.max(.2,Math.min(1,Number(pref("opacity"))||1)));v.layer().setCornerRadius_(Math.max(0,Math.min(50,Number(pref("radius"))||20)));v.layer().setMasksToBounds_(true);}catch(e){}}}}
+function restore(){for(const x of saved){try{x.v.setAlpha_(x.a);x.v.layer().setCornerRadius_(x.r);}catch(e){}}saved=[];}
+for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.03,apply);return r;});}catch(e){}}
 try{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}
+// Unverified battery and keyboard APIs are not called.
