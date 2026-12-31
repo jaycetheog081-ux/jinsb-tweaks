@@ -229,7 +229,7 @@
    "description": "Customizes Home Screen icon corner radius and scale while preserving the original artwork.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.iconify-1.0.json",
-   "sha256": "b0d294f4d056d20307a385736cdf7b5582b4d43cce6d545db6b4ff676fee2fc3"
+   "sha256": "b2a17c548b58d9263897c225343cff568ddc8fb1279a5b520e8d4da578471e67"
   },
   {
    "id": "com.houdini27.keyflow",
