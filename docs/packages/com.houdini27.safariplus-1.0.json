@@ -3,8 +3,9 @@
  "name": "SafariPlus",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Toolbar visibility preferences for Safari; private toolbar selectors are version-dependent.",
+ "description": "Safari toolbar controls. Runs in Safari and must be injected from jinsb's Apps tab.",
  "section": "Safari",
+ "app": "com.apple.mobilesafari",
  "prefs": [
   {
    "key": "hideToolbar",

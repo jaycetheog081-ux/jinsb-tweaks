@@ -349,10 +349,11 @@
    "name": "SafariPlus",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Toolbar visibility preferences for Safari; private toolbar selectors are version-dependent.",
+   "description": "Safari toolbar controls. Runs in Safari and must be injected from jinsb's Apps tab.",
    "section": "Safari",
+   "app": "com.apple.mobilesafari",
    "file": "packages/com.houdini27.safariplus-1.0.json",
-   "sha256": "5b9eb30e39587f9061d102715ab30ff0a7b848ef7db1f454eb0a77f1b1b216e6"
+   "sha256": "7166f55138d497d01ddfd023ef1ef46189839cc9b70f960bcc0fba437b2b2a36"
   },
   {
    "id": "com.houdini27.settingsplus",
