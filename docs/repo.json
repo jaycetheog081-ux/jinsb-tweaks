@@ -35,6 +35,16 @@
    "sha256": "639c318082b395fb2d264e72c914fe45bbb84ccdac2135de37a9a2678f14bbac"
   },
   {
+   "id": "com.houdini27.batterylab",
+   "name": "BatteryLab",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Expose battery percentage and low-battery threshold preferences.",
+   "section": "Status Bar",
+   "file": "packages/com.houdini27.batterylab-1.0.json",
+   "sha256": "e537006a38de01fc50babd565cd3d765356fc616d6d0e4061e8744c40c3c0c8e"
+  },
+  {
    "id": "com.houdini27.batterypill",
    "name": "BatteryPill",
    "version": "1.0",
@@ -315,6 +325,16 @@
    "sha256": "ef87f3514cfa0ae85c332c8f6920b51b98511e6fc735fdc2d8b9beb888ed1e3e"
   },
   {
+   "id": "com.houdini27.safariplus",
+   "name": "SafariPlus",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Toolbar visibility preferences for Safari; private toolbar selectors are version-dependent.",
+   "section": "Safari",
+   "file": "packages/com.houdini27.safariplus-1.0.json",
+   "sha256": "20913fae2d092dff1d745ba327778b9431940f8a20d195a24ec1a5f1939fe83a"
+  },
+  {
    "id": "com.houdini27.settingsplus",
    "name": "SettingsPlus",
    "version": "1.0",
@@ -323,6 +343,16 @@
    "section": "Settings",
    "file": "packages/com.houdini27.settingsplus-1.0.json",
    "sha256": "454d1b425988f3ced1442d235305098f87432c21340bb4def1d650f65d1db36d"
+  },
+  {
+   "id": "com.houdini27.settingsx",
+   "name": "SettingsX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customize Settings cell corner radius and separators on recognized cells.",
+   "section": "Settings",
+   "file": "packages/com.houdini27.settingsx-1.0.json",
+   "sha256": "a1c87223bdf6b3972029cb6f24b77dd8d7fb51b20ecb2749e3e3e3601d0ced0d"
   },
   {
    "id": "com.houdini27.springmotion",

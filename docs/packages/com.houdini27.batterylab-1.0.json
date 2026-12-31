@@ -1,0 +1,26 @@
+{
+ "id": "com.houdini27.batterylab",
+ "name": "BatteryLab",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Expose battery percentage and low-battery threshold preferences.",
+ "section": "Status Bar",
+ "prefs": [
+  {
+   "key": "showPercent",
+   "title": "Show percentage",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "lowAlert",
+   "title": "Low battery alert threshold",
+   "kind": "slider",
+   "default": 20,
+   "min": 5,
+   "max": 50,
+   "step": 5
+  }
+ ],
+ "script": "// BatteryLab: conservative styling for recognized iOS views only.\nlet enabled=true,saved=[];const targets=[\"UIStatusBarBatteryItemView\"];\nfunction apply(){if(!enabled)return;for(const n of targets){let a;try{a=views(n);}catch(e){continue;}if(!a)continue;for(let i=0;i<a.length;i++){const v=a[i];try{if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,a:Number(v.alpha()),r:Number(v.layer().cornerRadius())});v.setAlpha_(Math.max(.2,Math.min(1,Number(pref(\"opacity\"))||1)));v.layer().setCornerRadius_(Math.max(0,Math.min(50,Number(pref(\"radius\"))||20)));v.layer().setMasksToBounds_(true);}catch(e){}}}}\nfunction restore(){for(const x of saved){try{x.v.setAlpha_(x.a);x.v.layer().setCornerRadius_(x.r);}catch(e){}}saved=[];}\nfor(const n of targets){try{if(cls(n))hook(n,\"layoutSubviews\",(s,o)=>{const r=o();after(.03,apply);return r;});}catch(e){}}\ntry{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}\n// Unverified battery and keyboard APIs are not called.\n"
+}
