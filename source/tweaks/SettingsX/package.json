@@ -1,0 +1,25 @@
+{
+  "id": "com.houdini27.settingsx",
+  "name": "SettingsX",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Settings",
+  "description": "Customize Settings cell corner radius and separators on recognized cells.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Cell corner radius",
+      "kind": "slider",
+      "default": 12,
+      "min": 0,
+      "max": 28,
+      "step": 1
+    },
+    {
+      "key": "hideSeparators",
+      "title": "Hide separators",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}
