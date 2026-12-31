@@ -19,7 +19,7 @@ https://jaycetheog081-ux.github.io/jinsb-tweaks/repo.json
 Raw GitHub fallback:
 
 ```
-https://raw.githubusercontent.com/jaycetheog081-ux/jinsb-tweaks/main/public/repo.json
+https://raw.githubusercontent.com/jaycetheog081-ux/jinsb-tweaks/main/docs/repo.json
 ```
 
 Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then enable them in the Tweaks tab.
@@ -40,7 +40,7 @@ All three are SpringBoard JavaScript tweaks (no app injection) and use jinsb's n
 source/                  editable source used to build the published index
   source.json
   tweaks/<Name>/package.json, tweak.js, icon.png
-public/                  published jinsb source (served by GitHub Pages)
+docs/                    published jinsb source (served by GitHub Pages)
   repo.json
   packages/*.json
   icons/*.png
@@ -50,10 +50,10 @@ public/                  published jinsb source (served by GitHub Pages)
 Rebuild after editing `source/` using jinsb's builder:
 
 ```sh
-python3 ../jinsb/tools/make_source.py source -o public
+python3 ../jinsb/tools/make_source.py source -o docs
 ```
 
-Then commit `public/` and push.
+Then commit `docs/` and push.
 
 ## Notes
 
