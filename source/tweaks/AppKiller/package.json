@@ -1,0 +1,22 @@
+{
+  "id": "com.houdini27.appkiller",
+  "name": "AppKiller",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "App Switcher",
+  "description": "Adds a conservative close-all gesture action to the app switcher when its host view is recognized.",
+  "prefs": [
+    {
+      "key": "closeAllEnabled",
+      "title": "Enable close-all action",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "excludeCurrent",
+      "title": "Keep current app open",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}
