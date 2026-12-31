@@ -4,7 +4,7 @@
   "version": "1.0",
   "author": "Houdini27",
   "section": "System",
-  "description": "Animation duration and spring intensity preferences; no global animation swizzle is applied.",
+  "description": "Scales standard UIView animation durations. Experimental global SpringBoard animation hook.",
   "prefs": [
     {
       "key": "duration",
