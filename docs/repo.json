@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "iOS 27 jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots, CleanLabels, DockCustomizer, StatusBarCustomizer, FolderCustomizer, IconShapes, CCEnhancer, Dock5, SwitcherPlus, NotifyX, Iconify and SpringMotion., LockScreenX, StatusPlus, SettingsPlus, ChargeFX, AppKiller, FolderFlow, VolumeX, LaunchFX and Ersatz",
+ "description": "iOS 27 jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots, CleanLabels, DockCustomizer, StatusBarCustomizer, FolderCustomizer, IconShapes, CCEnhancer, Dock5, SwitcherPlus, NotifyX, Iconify, SpringMotion, LockScreenX, StatusPlus, SettingsPlus, ChargeFX, AppKiller, FolderFlow, VolumeX, LaunchFX and Ersatz.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
