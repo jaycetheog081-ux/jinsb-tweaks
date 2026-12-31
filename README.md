@@ -39,7 +39,13 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 | **IconShapes** | Changes app and folder artwork to squircle, circle, rounded, or square shapes. | Shape, radius |
 | **BatteryPill** | A rounded floating battery percentage pill with a charging bolt. | Text size, Top/Bottom, charging bolt |
 | **CCSquircle** | Makes Control Center modules more squarish while keeping rounded corners (iOS 18-style). | Maximum corner radius |
-| **AboutCustomizer** | App-ject tweak for the Settings app: dark rounded-card About screen with a purple accent and a tap-to-hide Serial Number row for screenshots. | Card style, hide Serial on tap, corner radius, accent |
+| **AboutCustomizer** | App tweak for the Settings app: dark rounded-card About screen with a purple accent and a tap-to-hide Serial Number row for screenshots. | Card style, hide Serial on tap, corner radius, accent |
+| **CCEnhancer** | Adjusts Control Center module corner radius and opacity on recognized module views. | Radius, opacity, hide labels |
+| **Dock5** | Tunes dock icon scale and spacing presentation on supported SpringBoard dock views. | Spacing, icon scale |
+| **SwitcherPlus** | Adjusts app-switcher card opacity and corner radius on recognized card views. | Radius, opacity |
+| **NotifyX** | Adjusts notification banner opacity and corner radius. | Radius, opacity |
+| **Iconify** | Customizes Home Screen icon corner radius and scale. | Radius, scale |
+| **SpringMotion** | Adjusts Home Screen icon-layer animation speed. | Animation speed, reduce bounce |
 
 Most tweaks are SpringBoard JavaScript tweaks; AboutCustomizer is an app tweak for `com.apple.Preferences` (inject Settings from the Apps tab). (no app injection) and use jinsb's normal tweak lifecycle, preferences and on/off cleanup.
 
