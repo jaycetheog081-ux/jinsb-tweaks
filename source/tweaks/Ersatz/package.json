@@ -1,0 +1,31 @@
+{
+  "id": "com.houdini27.ersatz",
+  "name": "Ersatz",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Text",
+  "description": "A jinsb-style port inspired by Skitty's Ersatz: replace configured text strings in supported UIKit labels system-wide.",
+  "prefs": [
+    {
+      "key": "rules",
+      "title": "Replacement rules (one per line: find => replace)",
+      "kind": "text",
+      "default": "Apple => Pear"
+    },
+    {
+      "key": "caseSensitive",
+      "title": "Case-sensitive matching",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "minimumLength",
+      "title": "Minimum search length",
+      "kind": "slider",
+      "default": 3,
+      "min": 1,
+      "max": 12,
+      "step": 1
+    }
+  ]
+}
