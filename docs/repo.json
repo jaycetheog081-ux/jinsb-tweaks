@@ -56,6 +56,16 @@
    "icon": "icons/com.houdini27.batterypill.png"
   },
   {
+   "id": "com.houdini27.boldersreborn",
+   "name": "Bolders Reborn",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Bolders-inspired folder grid density, icon sizing and title positioning for modern SpringBoard folders.",
+   "section": "Folders",
+   "file": "packages/com.houdini27.boldersreborn-1.0.json",
+   "sha256": "ae522e19fa4484b2255306abfafd7b44d338d7aa6b0bb967a48942dd6b93c136"
+  },
+  {
    "id": "com.houdini27.ccenhancer",
    "name": "CCEnhancer",
    "version": "1.0",
@@ -85,6 +95,16 @@
    "section": "Charging",
    "file": "packages/com.houdini27.chargefx-1.0.json",
    "sha256": "7944ec34919c643d62f0f4d4c1e8966b2192eaafc3e3b772dc01873739cdb791"
+  },
+  {
+   "id": "com.houdini27.classicfolders2",
+   "name": "ClassicFolders 2",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Classic iOS 6-inspired folder surface styling and compact folder presentation.",
+   "section": "Folders",
+   "file": "packages/com.houdini27.classicfolders2-1.0.json",
+   "sha256": "c296ffe2339ed46c13106bc0fdd8af5bbcd8ac78cf29f056fbc17680500266cc"
   },
   {
    "id": "com.houdini27.cleanlabels",
@@ -437,6 +457,16 @@
    "section": "Volume",
    "file": "packages/com.houdini27.volumex-1.0.json",
    "sha256": "64bed66130cbba0ee192be56c0eb6a4f65e26525aa2b3133948119b93bb98b1c"
+  },
+  {
+   "id": "com.houdini27.ios6dock",
+   "name": "iOS 6 Dock",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Restyles the modern Home Screen dock with a classic iOS 6-inspired glass panel.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.ios6dock-1.0.json",
+   "sha256": "d0599f692145a238e58b69a4852f7b0621160b725f72ebcdccacf9d12267e008"
   }
  ],
  "icon": "icon.png"
