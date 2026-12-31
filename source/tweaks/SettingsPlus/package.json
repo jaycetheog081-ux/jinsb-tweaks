@@ -1,0 +1,34 @@
+{
+  "id": "com.houdini27.settingsplus",
+  "name": "SettingsPlus",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Settings",
+  "description": "Hides selected Settings sections by matching their visible titles.",
+  "prefs": [
+    {
+      "key": "hideAppleAccount",
+      "title": "Hide Apple Account row",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hideNotifications",
+      "title": "Hide Notifications row",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hideGeneral",
+      "title": "Hide General row",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "hidePrivacy",
+      "title": "Hide Privacy & Security row",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}
