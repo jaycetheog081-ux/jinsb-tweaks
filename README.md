@@ -50,7 +50,7 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 | **StatusPlus** | Hides selected status bar elements. | Time, battery, signal/Wi-Fi, carrier label |
 | **SettingsPlus** | Hides selected Settings rows by title. | Apple Account, Notifications, General, Privacy |
 | **ChargeFX** | Customizes recognized charging overlay views. | Hide overlay, scale, mute charging sound |
-| **AppKiller** | Experimental app-switcher cleanup integration; requires a compatible switcher dismissal API. | Enable cleanup, keep current app |
+| **AppKiller** | Experimental app-switcher cleanup scaffold; it does not terminate apps until a compatible iOS 27 API is confirmed. | Enable cleanup, keep current app |
 | **FolderFlow** | Customizes folder surfaces and icon scale. | Radius, opacity, icon scale |
 | **VolumeX** | Styles recognized volume HUD views. | HUD scale, opacity |
 | **LaunchFX** | Adjusts app icon launch animation timing where supported. | Duration, reduce animation |
