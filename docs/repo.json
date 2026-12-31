@@ -198,7 +198,7 @@
    "description": "Hide icon labels and tune icon opacity and shadow visibility.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.ghosticons-1.0.json",
-   "sha256": "360d209976ee79495517c2b7d7e2c93e0db01b35fd36cbfded0f792729417f38"
+   "sha256": "1f745fdfe6889cc06efae157db528a3ab9822c7f3c5044092599e5547569b7d0"
   },
   {
    "id": "com.houdini27.gridmaster",
@@ -208,7 +208,7 @@
    "description": "Adjust Home Screen icon grid spacing and layout margins on supported icon lists.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.gridmaster-1.0.json",
-   "sha256": "5355bd3389aa28466942d5d57e885990d0c1639c87fb4b34e31d3aa9061f810f"
+   "sha256": "8e3edc0e53a9a61f7b7846e346f10b6014c45150efc2c50b0aa2d0b0c0fc6607"
   },
   {
    "id": "com.houdini27.iconshapes",
