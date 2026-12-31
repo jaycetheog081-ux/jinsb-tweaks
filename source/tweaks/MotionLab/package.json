@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.motionlab",
+  "name": "MotionLab",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "System",
+  "description": "Animation duration and spring intensity preferences; no global animation swizzle is applied.",
+  "prefs": [
+    {
+      "key": "duration",
+      "title": "Animation duration multiplier",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.25,
+      "max": 2,
+      "step": 0.05
+    },
+    {
+      "key": "spring",
+      "title": "Spring intensity",
+      "kind": "slider",
+      "default": 1,
+      "min": 0,
+      "max": 2,
+      "step": 0.05
+    }
+  ]
+}
