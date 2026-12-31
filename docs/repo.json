@@ -249,7 +249,7 @@
    "description": "Adjusts SpringBoard app icon animation duration where supported.",
    "section": "Animations",
    "file": "packages/com.houdini27.launchfx-1.0.json",
-   "sha256": "43377960e665b3b88c87cd9c98773669b7f348348d24c6698b7328213c0b4672"
+   "sha256": "1097e904ce427eedd36bf10872ad54d2b39f784205973d61be064bf782a5bf69"
   },
   {
    "id": "com.houdini27.lockscreenx",
@@ -280,7 +280,7 @@
    "description": "Animation duration and spring intensity preferences; no global animation swizzle is applied.",
    "section": "System",
    "file": "packages/com.houdini27.motionlab-1.0.json",
-   "sha256": "819fe941bbc33c4ca917dabc6713818280b6eb286493f762a342baa454c01576"
+   "sha256": "d32a34ce96056bccb0bcdabe3494e50d7b0594b59d5f3568339667c70c048369"
   },
   {
    "id": "com.houdini27.multitaskx",
