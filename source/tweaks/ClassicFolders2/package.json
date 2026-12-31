@@ -1,0 +1,14 @@
+{
+  "id": "com.houdini27.classicfolders2",
+  "name": "ClassicFolders 2",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Folders",
+  "description": "Classic iOS 6-inspired folder surface styling and compact folder presentation.",
+  "prefs": [
+    { "key": "opacity", "title": "Folder panel opacity", "kind": "slider", "default": 0.88, "min": 0.35, "max": 1, "step": 0.05 },
+    { "key": "radius", "title": "Folder panel corner radius", "kind": "slider", "default": 9, "min": 0, "max": 30, "step": 1 },
+    { "key": "iconScale", "title": "Folder icon scale", "kind": "slider", "default": 0.9, "min": 0.7, "max": 1.1, "step": 0.05 },
+    { "key": "hideOriginalBackground", "title": "Hide modern folder backdrop", "kind": "switch", "default": true }
+  ]
+}
