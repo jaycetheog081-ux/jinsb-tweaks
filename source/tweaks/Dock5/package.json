@@ -4,17 +4,8 @@
   "version": "1.0",
   "author": "Houdini27",
   "section": "Home Screen",
-  "description": "Enables a five-icon dock layout where the current SpringBoard layout class supports it, with optional compact spacing.",
+  "description": "Scale the dock icon list without changing app assignments.",
   "prefs": [
-    {
-      "key": "spacing",
-      "title": "Dock spacing",
-      "kind": "slider",
-      "default": 8,
-      "min": 0,
-      "max": 24,
-      "step": 1
-    },
     {
       "key": "scale",
       "title": "Dock icon scale",
