@@ -59,6 +59,10 @@ This is not a complete port of the native Velvet - Liquid Glass release: it does
 
 Upstream reference: [sahinkaa/VelvetLiquidGlass](https://github.com/sahinkaa/VelvetLiquidGlass). The upstream release is a native Theos tweak for iOS 26, not a jinsb JavaScript package.
 
+## SquareLock
+
+SquareLock is an experimental iOS 27 jinsb adaptation that removes the rounded corners from the lock-screen cover-sheet view while the lock screen is presented or dismissed. It targets `CSCoverSheetView` and `SBLockScreenView`; exact class availability and behavior can vary by iOS build. The tweak has not been verified on-device.
+
 ## Build
 
 ```sh
