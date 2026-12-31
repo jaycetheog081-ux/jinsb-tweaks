@@ -1,0 +1,29 @@
+name: Build jinsb source
+on:
+  push:
+    paths:
+      - "source/**"
+      - ".github/workflows/build-source.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get jinsb source builder
+        run: git clone --depth 1 https://github.com/34306/jinsb.git /tmp/jinsb
+      - name: Build repository index
+        run: python3 /tmp/jinsb/tools/make_source.py source -o docs
+      - name: Commit generated source
+        run: |
+          if git diff --quiet -- docs; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs
+          git commit -m "Build published jinsb source"
+          git push
