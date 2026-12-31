@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Experimental iOS 27 jinsb source. Stability pass removes unsafe global hooks and repeated view polling. MobileGoose, LaunchFX, MotionLab, AppKiller and ChargeFX are parked.",
+ "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -467,6 +467,16 @@
    "section": "Multitasking",
    "file": "packages/com.houdini27.switcherplus-1.0.json",
    "sha256": "c12a24a4d10dbd8cca63c466b33ce6fdb4fd5667550681723bdbf684c10cbdb1"
+  },
+  {
+   "id": "com.houdini27.velvet",
+   "name": "Velvet - Liquid Glass",
+   "version": "0.1",
+   "author": "Houdini27",
+   "description": "Experimental iOS 27 Velvet-inspired notification styling for jinsb. Includes configurable banner radius, icon-tint background, border and glow.",
+   "section": "Notifications",
+   "file": "packages/com.houdini27.velvet-0.1.json",
+   "sha256": "7508f82cd2bc5c7897fcb2e3b6554fc0bd18b2c4f9d83e37caff005eb773c346"
   },
   {
    "id": "com.houdini27.volumex",
