@@ -1,0 +1,22 @@
+{
+  "id": "com.houdini27.safariplus",
+  "name": "SafariPlus",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Safari",
+  "description": "Toolbar visibility preferences for Safari; private toolbar selectors are version-dependent.",
+  "prefs": [
+    {
+      "key": "hideToolbar",
+      "title": "Hide bottom toolbar",
+      "kind": "switch",
+      "default": false
+    },
+    {
+      "key": "compact",
+      "title": "Compact controls",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}
