@@ -1,0 +1,11 @@
+{
+  "id": "com.houdini27.squarelock",
+  "name": "SquareLock",
+  "version": "0.1",
+  "author": "Houdini27",
+  "section": "Lock Screen",
+  "description": "Removes the rounded lock-screen sheet corners during the lock-screen presentation and dismissal animation.",
+  "prefs": [
+    {"key":"cornerRadius","title":"Corner radius","kind":"slider","default":0,"min":0,"max":24,"step":1}
+  ]
+}
