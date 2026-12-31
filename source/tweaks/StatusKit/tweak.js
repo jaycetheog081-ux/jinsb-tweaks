@@ -5,4 +5,4 @@ function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let h=false;try{h=
 function restore(){for(const x of saved){try{x.v.setHidden_(x.h)}catch(e){}}saved=[];}
 function apply(){if(!enabled)return;for(const key of Object.keys(groups)){const hide=!!pref("hide"+key[0].toUpperCase()+key.slice(1));for(const n of groups[key]){let list=[];try{list=views(n)||[]}catch(e){}for(const v of list){try{remember(v);v.setHidden_(hide)}catch(e){}}}}}
 for(const key of Object.keys(groups))for(const n of groups[key]){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}
-apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
+apply();onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
