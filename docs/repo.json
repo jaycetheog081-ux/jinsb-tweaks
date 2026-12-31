@@ -249,7 +249,7 @@
    "description": "Adjusts SpringBoard app icon animation duration where supported.",
    "section": "Animations",
    "file": "packages/com.houdini27.launchfx-1.0.json",
-   "sha256": "1097e904ce427eedd36bf10872ad54d2b39f784205973d61be064bf782a5bf69"
+   "sha256": "3005480729c1659322dd9edb2f2c815e8a48d8807c97ac3466c19691f02cd430"
   },
   {
    "id": "com.houdini27.lockscreenx",
