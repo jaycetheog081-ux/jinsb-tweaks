@@ -1,0 +1,13 @@
+{
+  "id": "com.houdini27.drift",
+  "name": "Drift",
+  "version": "0.1",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Experimental Drift-inspired dock motion and edge effects for jinsb. Does not expand the stock dock capacity.",
+  "prefs": [
+    {"key":"edgeEffect","title":"Edge effect","kind":"select","default":"fadeShrink","options":[{"label":"Fade + shrink","value":"fadeShrink"},{"label":"Fade","value":"fade"},{"label":"Shrink","value":"shrink"},{"label":"None","value":"none"}]},
+    {"key":"edgeStrength","title":"Edge effect strength","kind":"slider","default":0.35,"min":0.05,"max":0.7,"step":0.05},
+    {"key":"centerScale","title":"Center icon scale","kind":"slider","default":1,"min":0.8,"max":1.15,"step":0.05}
+  ]
+}
