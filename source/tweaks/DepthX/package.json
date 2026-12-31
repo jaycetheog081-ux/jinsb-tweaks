@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.depthx",
+  "name": "DepthX",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Lock Screen",
+  "description": "Adjust Lock Screen depth-effect layer visibility and wallpaper presentation where exposed.",
+  "prefs": [
+    {
+      "key": "foreground",
+      "title": "Foreground opacity",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.2,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "dimWallpaper",
+      "title": "Dim wallpaper",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.4,
+      "max": 1,
+      "step": 0.05
+    }
+  ]
+}
