@@ -19,5 +19,5 @@
    "default": true
   }
  ],
- "script": "// AppKiller — opt-in close-all action, only through recognized switcher controller.\nlet enabled=true;\nfunction closeAll(){try{let apps=views(\"SBDisplayItem\")||[];for(const item of apps){try{let id=String(item.bundleIdentifier()||\"\");if(pref(\"excludeCurrent\")){let front=String(UIApplication.sharedApplication()._frontmostApplication().bundleIdentifier()||\"\");if(id===front)continue}let c=cls(\"FBSystemService\");if(c){let svc=c.sharedInstance();svc.terminateApplication_(id)}}catch(e){}}}catch(e){}}\ntry{if(cls(\"SBFluidSwitcherViewController\"))hook(\"SBFluidSwitcherViewController\",\"viewDidAppear:\",(s,o)=>{let r=o();after(.25,()=>{if(enabled&&pref(\"closeAllEnabled\")){try{let v=s.view();v.setAccessibilityHint_(\"Use the configured AppKiller close-all action\")}catch(e){}}});return r})}catch(e){}\nonSwitch(s=>{enabled=s});\n"
+ "script": "// AppKiller is intentionally disabled until a verified iOS 27 app-dismissal API is available.\n// It does not terminate applications or modify the app switcher.\nlog(\"AppKiller: no supported close-all action is installed.\");\n"
 }
