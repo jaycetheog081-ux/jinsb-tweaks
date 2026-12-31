@@ -1,0 +1,37 @@
+{
+  "id": "com.houdini27.gridmaster",
+  "name": "GridMaster",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "SpringBoard",
+  "description": "Adjust Home Screen icon grid spacing and layout margins on supported icon lists.",
+  "prefs": [
+    {
+      "key": "horizontal",
+      "title": "Horizontal spacing",
+      "kind": "slider",
+      "default": 12,
+      "min": 0,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "vertical",
+      "title": "Vertical spacing",
+      "kind": "slider",
+      "default": 12,
+      "min": 0,
+      "max": 36,
+      "step": 1
+    },
+    {
+      "key": "scale",
+      "title": "Icon scale",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.7,
+      "max": 1.2,
+      "step": 0.05
+    }
+  ]
+}
