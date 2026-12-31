@@ -98,6 +98,16 @@
    "sha256": "8ecb9f95db20cdd3b4945e4feccdf3d19ae73f881e6358aae41cf75e7b8f993e"
   },
   {
+   "id": "com.houdini27.depthx",
+   "name": "DepthX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjust Lock Screen depth-effect layer visibility and wallpaper presentation where exposed.",
+   "section": "Lock Screen",
+   "file": "packages/com.houdini27.depthx-1.0.json",
+   "sha256": "d39a125a3d332d7d7292938e76866c3b3d572309e846b94142e1d3f96e64fbbc"
+  },
+  {
    "id": "com.houdini27.dock5",
    "name": "Dock5",
    "version": "1.0",
@@ -212,6 +222,16 @@
    "sha256": "c0b82856b28c4ed4540a04ff130042a91c392b9c62d380bd75af097927a96767"
   },
   {
+   "id": "com.houdini27.keyflow",
+   "name": "KeyFlow",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Tune keyboard key appearance and haptic preference where supported.",
+   "section": "Keyboard",
+   "file": "packages/com.houdini27.keyflow-1.0.json",
+   "sha256": "8f9d84b4821a2ff8106cb7729289f64f88aaed3d62259a537e675a06e25743b5"
+  },
+  {
    "id": "com.houdini27.launchfx",
    "name": "LaunchFX",
    "version": "1.0",
@@ -263,6 +283,16 @@
    "file": "packages/com.houdini27.nonewdots-1.0.json",
    "sha256": "0ed0873b5d0f628b81b85923be6f90345b7e4c23575bd65c67ec88e318fbaa41",
    "icon": "icons/com.houdini27.nonewdots.png"
+  },
+  {
+   "id": "com.houdini27.noticenter",
+   "name": "NotiCenter",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customize notification card opacity and corner radius.",
+   "section": "Notifications",
+   "file": "packages/com.houdini27.noticenter-1.0.json",
+   "sha256": "d310eb7c0413a697e7b5cc1a9aed14d4308533a99249a42630915353d880830c"
   },
   {
    "id": "com.houdini27.notifyx",
