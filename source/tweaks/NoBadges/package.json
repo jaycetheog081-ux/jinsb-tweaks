@@ -1,0 +1,8 @@
+{
+  "id": "com.houdini27.nobadges",
+  "name": "NoBadges",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Hides the red notification badges on Home Screen and Dock app icons."
+}

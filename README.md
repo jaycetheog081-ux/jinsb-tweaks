@@ -1,0 +1,60 @@
+# Houdini27 Tweaks — a jinsb source
+
+A small third-party source for [jinsb](https://github.com/34306/jinsb) on iOS 27.0–27.2.1.
+
+## Add this source in jinsb
+
+Open **jinsb → Sources → + Add a source** and enter either:
+
+```
+https://jaycetheog081-ux.github.io/jinsb-tweaks/
+```
+
+or the direct index file:
+
+```
+https://jaycetheog081-ux.github.io/jinsb-tweaks/repo.json
+```
+
+Raw GitHub fallback:
+
+```
+https://raw.githubusercontent.com/jaycetheog081-ux/jinsb-tweaks/main/public/repo.json
+```
+
+Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then enable them in the Tweaks tab.
+
+## Tweaks
+
+| Tweak | What it does | Settings |
+|---|---|---|
+| **MobileGoose** | A goose emoji walks around SpringBoard with periodic HONK bubbles in a transparent overlay window. | Speed, goose size, HONK bubbles on/off |
+| **FloatingClock** | A rounded floating clock pill over SpringBoard. | Clock size, Top/Center/Bottom, seconds, 24-hour |
+| **NoBadges** | Hides the red notification badges on Home Screen and Dock icons. | — |
+
+All three are SpringBoard JavaScript tweaks (no app injection) and use jinsb's normal tweak lifecycle, preferences and on/off cleanup.
+
+## Repository layout
+
+```
+source/                  editable source used to build the published index
+  source.json
+  tweaks/<Name>/package.json, tweak.js, icon.png
+public/                  published jinsb source (served by GitHub Pages)
+  repo.json
+  packages/*.json
+  icons/*.png
+  icon.png
+```
+
+Rebuild after editing `source/` using jinsb's builder:
+
+```sh
+python3 ../jinsb/tools/make_source.py source -o public
+```
+
+Then commit `public/` and push.
+
+## Notes
+
+These tweaks are experimental and target iOS 27 / jinsb. If a tweak misbehaves, switch it off in jinsb's Tweaks tab or remove it from Sources; overlay tweaks also disappear on respring.

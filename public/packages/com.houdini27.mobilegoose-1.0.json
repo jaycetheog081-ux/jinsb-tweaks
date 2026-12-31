@@ -1,0 +1,35 @@
+{
+ "id": "com.houdini27.mobilegoose",
+ "name": "MobileGoose",
+ "version": "1.0",
+ "author": "Houdini27 / pixelomer",
+ "description": "A walking goose with HONK bubbles over SpringBoard.",
+ "section": "Fun",
+ "prefs": [
+  {
+   "key": "speed",
+   "title": "Goose speed",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.25,
+   "max": 3,
+   "step": 0.25
+  },
+  {
+   "key": "size",
+   "title": "Goose size",
+   "kind": "slider",
+   "default": 54,
+   "min": 30,
+   "max": 80,
+   "step": 2
+  },
+  {
+   "key": "sound",
+   "title": "Show HONK bubbles",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// MobileGoose - a walking goose emoji and periodic HONK bubbles over SpringBoard.\n// Ported from pixelomer's MobileGoose idea / the Houdini27 RemoteCall port.\nconst W = Number(device.width) || 390;\nconst H = Number(device.height) || 844;\n\nlet on = true;\nlet win = null;\nlet root = null;\nlet goose = null;\nlet bubble = null;\nlet x = W * 0.5, y = H * 0.68;\nlet vx = 0.55, vy = -0.35;\nlet nextTurn = 0;\nlet nextHonk = 0;\nlet honkUntil = 0;\n\nfunction mainScene() {\n  try {\n    const app = cls(\"UIApplication\").sharedApplication();\n    const wins = app.windows();\n    for (let i = 0; i < wins.length; i++) {\n      try { const s = wins[i].windowScene(); if (s) return s; } catch (e) {}\n    }\n  } catch (e) {}\n  return null;\n}\n\nfunction makeWindow() {\n  const scene = mainScene();\n  if (!scene) { log(\"no SpringBoard window scene\"); return false; }\n  const w = cls(\"UIWindow\").alloc().initWithWindowScene_(scene);\n  if (!w) { log(\"UIWindow init failed\"); return false; }\n  w.setWindowLevel_(1000010);\n  w.setOpaque_(false);\n  w.setUserInteractionEnabled_(false);\n  w.setBackgroundColor_(cls(\"UIColor\").clearColor());\n  w.setFrame_([0, 0, W, H]);\n\n  const vc = cls(\"UIViewController\").alloc().init();\n  const view = cls(\"UIView\").alloc().initWithFrame_([0, 0, W, H]);\n  view.setBackgroundColor_(cls(\"UIColor\").clearColor());\n  view.setUserInteractionEnabled_(false);\n  vc.setView_(view);\n  w.setRootViewController_(vc);\n  w.setHidden_(true);\n\n  win = w;\n  root = view;\n  return true;\n}\n\nfunction style() {\n  if (!goose) return;\n  const size = Number(pref(\"size\")) || 54;\n  goose.setFont_(cls(\"UIFont\").systemFontOfSize_(size));\n  bubble.setFont_(cls(\"UIFont\").boldSystemFontOfSize_(Math.max(12, size * 0.34)));\n}\n\nfunction build() {\n  if (win) return;\n  if (!makeWindow()) return;\n\n  goose = cls(\"UILabel\").alloc().initWithFrame_([0, 0, 120, 100]);\n  goose.setText_(\"\\uD83E\\uDEBF\");\n  goose.setBackgroundColor_(cls(\"UIColor\").clearColor());\n  goose.setTextAlignment_(1);\n  goose.setUserInteractionEnabled_(false);\n  root.addSubview_(goose);\n\n  bubble = cls(\"UILabel\").alloc().initWithFrame_([0, 0, 96, 30]);\n  bubble.setText_(\"HONK!\");\n  bubble.setTextColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(0.12, 0.05, 0.18, 1));\n  bubble.setBackgroundColor_(cls(\"UIColor\").colorWithRed_green_blue_alpha_(1, 0.78, 0.32, 0.96));\n  bubble.setTextAlignment_(1);\n  bubble.setUserInteractionEnabled_(false);\n  bubble.setClipsToBounds_(true);\n  bubble.layer().setCornerRadius_(15);\n  bubble.setHidden_(true);\n  root.addSubview_(bubble);\n  style();\n}\n\nfunction resetPosition() {\n  x = 44 + Math.random() * Math.max(1, W - 88);\n  y = 80 + Math.random() * Math.max(1, H - 180);\n  const a = Math.random() * Math.PI * 2;\n  vx = Math.cos(a);\n  vy = Math.sin(a) * 0.75;\n  nextTurn = Date.now() + 1800 + Math.random() * 2200;\n}\n\nfunction apply(state) {\n  on = state;\n  build();\n  if (!win) return;\n  if (!on) {\n    win.setHidden_(true);\n    return;\n  }\n  style();\n  goose.setCenter_([x, y]);\n  bubble.setCenter_([x, y - 54]);\n  win.setHidden_(false);\n}\n\nfunction tick() {\n  if (!on || !goose || !win) return;\n  const now = Date.now();\n  const speed = Number(pref(\"speed\")) || 1;\n  if (now > nextTurn) {\n    const a = Math.random() * Math.PI * 2;\n    vx = Math.cos(a);\n    vy = Math.sin(a) * 0.75;\n    nextTurn = now + 1800 + Math.random() * 2800;\n  }\n  const step = 3.2 * speed;\n  x += vx * step;\n  y += vy * step;\n  const mins = 44, maxt = 90, maxb = H - 80;\n  if (x < mins) { x = mins; vx = Math.abs(vx); }\n  if (x > W - mins) { x = W - mins; vx = -Math.abs(vx); }\n  if (y < maxt) { y = maxt; vy = Math.abs(vy); }\n  if (y > maxb) { y = maxb; vy = -Math.abs(vy); }\n  goose.setCenter_([x, y]);\n  if (pref(\"sound\") && now > nextHonk) {\n    nextHonk = now + 2800 + Math.random() * 3600;\n    honkUntil = now + 1150;\n    const words = [\"HONK!\", \"honk honk\", \"HONK!!\", \"quack!\"];\n    bubble.setText_(words[Math.floor(Math.random() * words.length)]);\n  }\n  if (bubble) {\n    bubble.setCenter_([x, y - 54]);\n    const show = !!pref(\"sound\") && now < honkUntil;\n    if (bubble.isHidden() === show) bubble.setHidden_(!show);\n  }\n}\n\napply(true);\nresetPosition();\nstyle();\nevery(0.08, tick);\nonPrefs(() => { style(); if (on && goose) { goose.setCenter_([x, y]); bubble.setCenter_([x, y - 54]); } });\nonSwitch(state => apply(state));\n"
+}

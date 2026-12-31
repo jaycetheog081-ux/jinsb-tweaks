@@ -1,0 +1,10 @@
+{
+ "id": "com.houdini27.nobadges",
+ "name": "NoBadges",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Hides the red notification badges on Home Screen and Dock app icons.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "// NoBadges - hide SBIconBadgeView on every Home Screen and Dock icon.\nlet on = true;\n\nfunction apply(hide) {\n  for (const badge of views(\"SBIconBadgeView\")) {\n    whenGone(badge, \"setHidden:\", 0);\n    if (badge.isHidden() !== hide) badge.setHidden_(hide);\n  }\n}\n\napply(true);\nonPrefs(() => apply(on));\nonSwitch(state => { on = state; apply(on); });\nevery(1.5, () => apply(on));\n"
+}

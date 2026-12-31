@@ -1,0 +1,14 @@
+{
+  "id": "com.houdini27.floatingclock",
+  "name": "FloatingClock",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Status",
+  "description": "A floating clock overlay on SpringBoard with size, position, seconds and 24-hour options.",
+  "prefs": [
+    { "key": "size", "title": "Clock size", "kind": "slider", "default": 22, "min": 14, "max": 40, "step": 2 },
+    { "key": "position", "title": "Position", "kind": "choice", "options": ["Top", "Center", "Bottom"], "default": "Top" },
+    { "key": "seconds", "title": "Show seconds", "kind": "switch", "default": true },
+    { "key": "twentyFour", "title": "24-hour clock", "kind": "switch", "default": true }
+  ]
+}
