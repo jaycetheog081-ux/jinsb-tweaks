@@ -1,5 +1,5 @@
 {
   "name": "Houdini27 Tweaks",
-  "description": "Experimental iOS 27 jinsb tweak source. Includes existing SpringBoard, Control Center, Lock Screen and utility tweaks plus GhostIcons, GridMaster, DockGlass, AppLibraryPlus, ControlX, DepthX, NotiCenter, KeyFlow, MultiTaskX, BatteryLab, SafariPlus, SettingsX, MotionLab, StatusKit and RetroOS.",
+  "description": "iOS 27 jinsb tweak source. SpringBoard tweaks and app-specific tweaks for Settings and Safari. Some packages remain experimental; AppKiller and ChargeFX are parked pending verified APIs.",
   "icon": "icon.png"
 }
