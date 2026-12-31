@@ -46,8 +46,17 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 | **NotifyX** | Adjusts notification banner opacity and corner radius. | Radius, opacity |
 | **Iconify** | Customizes Home Screen icon corner radius and scale. | Radius, scale |
 | **SpringMotion** | Adjusts Home Screen icon-layer animation speed. | Animation speed, reduce bounce |
+| **LockScreenX** | Customizes recognized Lock Screen clock/date views. | Clock scale, hide date/time |
+| **StatusPlus** | Hides selected status bar elements. | Time, battery, signal/Wi-Fi, carrier label |
+| **SettingsPlus** | Hides selected Settings rows by title. | Apple Account, Notifications, General, Privacy |
+| **ChargeFX** | Customizes recognized charging overlay views. | Hide overlay, scale, mute charging sound |
+| **AppKiller** | Experimental app-switcher cleanup integration; requires a compatible switcher dismissal API. | Enable cleanup, keep current app |
+| **FolderFlow** | Customizes folder surfaces and icon scale. | Radius, opacity, icon scale |
+| **VolumeX** | Styles recognized volume HUD views. | HUD scale, opacity |
+| **LaunchFX** | Adjusts app icon launch animation timing where supported. | Duration, reduce animation |
+| **Ersatz** | Replaces configured text in UIKit labels, text fields and text views; inspired by Skitty's Ersatz. | Find/replace rules, case sensitivity, minimum length |
 
-Most tweaks are SpringBoard JavaScript tweaks; AboutCustomizer is an app tweak for `com.apple.Preferences` (inject Settings from the Apps tab). (no app injection) and use jinsb's normal tweak lifecycle, preferences and on/off cleanup.
+Most tweaks are SpringBoard JavaScript tweaks. AboutCustomizer is an app tweak for `com.apple.Preferences` and must be injected into Settings from the Apps tab. These packages are experimental: iOS 27 private class names and selectors can change, and features that depend on unrecognized APIs may do nothing.
 
 ## Repository layout
 
