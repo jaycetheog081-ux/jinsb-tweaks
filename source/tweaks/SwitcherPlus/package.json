@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.switcherplus",
+  "name": "SwitcherPlus",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Multitasking",
+  "description": "Customizes app-switcher card corner radius and opacity when compatible card views are present.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Card corner radius",
+      "kind": "slider",
+      "default": 24,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "opacity",
+      "title": "Card opacity",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.5,
+      "max": 1,
+      "step": 0.05
+    }
+  ]
+}
