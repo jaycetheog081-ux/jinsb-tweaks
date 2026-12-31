@@ -3,7 +3,7 @@
  "name": "AppKiller",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Adds a conservative close-all gesture action to the app switcher when its host view is recognized.",
+ "description": "Experimental app-switcher cleanup scaffold. It does not terminate apps until a compatible iOS 27 switcher dismissal API is confirmed.",
  "section": "App Switcher",
  "prefs": [
   {

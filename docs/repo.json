@@ -19,10 +19,10 @@
    "name": "AppKiller",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Adds a conservative close-all gesture action to the app switcher when its host view is recognized.",
+   "description": "Experimental app-switcher cleanup scaffold. It does not terminate apps until a compatible iOS 27 switcher dismissal API is confirmed.",
    "section": "App Switcher",
    "file": "packages/com.houdini27.appkiller-1.0.json",
-   "sha256": "38cd0b02b7ac60aff54655b4c0d3cfa21bdb68ebce5aec171d865c53bc738b42"
+   "sha256": "39cbdff4e2568e7bb585d7898a4504d8eae079fddd36ce5c235f4a29a0de5bcf"
   },
   {
    "id": "com.houdini27.batterypill",
@@ -106,7 +106,7 @@
    "description": "A jinsb-style port inspired by Skitty's Ersatz: replace configured text strings in supported UIKit labels system-wide.",
    "section": "Text",
    "file": "packages/com.houdini27.ersatz-1.0.json",
-   "sha256": "506b4493308a4629b4fe11f89b5b0ede612a47d04a373a7410d3c3972bc6b5b5"
+   "sha256": "48c9c8ae33e4375213179f5a6ef0ffe2e30d0bad758eafb924bf0ce2d588fbe6"
   },
   {
    "id": "com.houdini27.floatingclock",
