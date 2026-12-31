@@ -1,5 +1,7 @@
 // AboutCustomizer - styles Settings > General > About and toggles Serial Number on tap.
 // Runs inside the Settings app (com.apple.Preferences); inject it from jinsb's Apps tab.
+// Works by finding the About table from its visible cells, so it does not depend
+// on private class names being loaded before the script starts.
 const ACCENTS = {
   Purple: [0.72, 0.45, 1.0],
   Blue: [0.35, 0.68, 1.0],
@@ -8,11 +10,11 @@ const ACCENTS = {
 };
 
 let on = true;
-let hooksInstalled = false;
-let lastController = null;
 let styledTable = null;
 let serialHidden = false;
 let serialOriginal = null;
+let loggedFound = false;
+let touchToggledAt = 0;
 
 function accent() {
   return ACCENTS[String(pref("accent") || "Purple")] || ACCENTS.Purple;
@@ -27,65 +29,64 @@ function accentColor(alpha) {
   return color(c[0], c[1], c[2], alpha === undefined ? 1 : alpha);
 }
 
-function appWindows() {
-  try { return cls("UIApplication").sharedApplication().windows(); } catch (e) { return []; }
-}
-
-function tableOf(ctrl) {
-  if (!ctrl) return null;
-  try { if (ctrl.respondsToSelector_("table")) { const t = ctrl.table(); if (t) return t; } } catch (e) {}
-  try { if (ctrl.respondsToSelector_("tableView")) { const t = ctrl.tableView(); if (t) return t; } } catch (e) {}
-  return null;
-}
-
-function findAboutInVC(vc, depth) {
-  if (!vc || depth > 8) return null;
-  try {
-    const name = String(vc.class());
-    if (name.indexOf("PSGAboutController") >= 0 || name.indexOf("AboutController") >= 0) return vc;
-  } catch (e) {}
-  try {
-    if (vc.respondsToSelector_("topViewController")) {
-      const top = vc.topViewController();
-      if (top) { const r = findAboutInVC(top, depth + 1); if (r) return r; }
-    }
-  } catch (e) {}
-  try {
-    const p = vc.presentedViewController();
-    if (p) { const r = findAboutInVC(p, depth + 1); if (r) return r; }
-  } catch (e) {}
-  try {
-    const cs = vc.children();
-    if (cs) for (let i = 0; i < cs.length; i++) {
-      const r = findAboutInVC(cs[i], depth + 1);
-      if (r) return r;
-    }
-  } catch (e) {}
-  return null;
-}
-
-function findAboutController() {
-  if (lastController) {
-    try {
-      if (lastController.view() && lastController.view().window()) return lastController;
-    } catch (e) {}
-  }
-  const wins = appWindows();
-  for (let i = 0; i < wins.length; i++) {
-    try {
-      const root = wins[i].rootViewController();
-      const found = findAboutInVC(root, 0);
-      if (found) { lastController = found; return found; }
-    } catch (e) {}
-  }
-  return null;
-}
-
 function isSerialTitle(text) {
-  const t = String(text || "").toLowerCase();
+  const t = String(text || "").trim().toLowerCase();
   return t.indexOf("serial") >= 0 || t.indexOf("序列号") >= 0 || t.indexOf("序號") >= 0 ||
          t.indexOf("seriennummer") >= 0 || t.indexOf("numéro de série") >= 0 ||
          t.indexOf("número de serie") >= 0;
+}
+
+function isAboutTitle(text) {
+  const t = String(text || "").trim().toLowerCase();
+  return isSerialTitle(t) || t.indexOf("model name") >= 0 || t.indexOf("model number") >= 0 ||
+         t.indexOf("ios version") >= 0 || t.indexOf("device name") >= 0 ||
+         t.indexOf("型号名称") >= 0 || t.indexOf("型号号码") >= 0 || t.indexOf("软件版本") >= 0;
+}
+
+function labelTexts(cell) {
+  const out = { title: "", detail: "" };
+  if (!cell) return out;
+  try {
+    const tl = cell.textLabel ? cell.textLabel() : null;
+    if (tl && tl.text) out.title = String(tl.text() || "");
+  } catch (e) {}
+  try {
+    const dl = cell.detailTextLabel ? cell.detailTextLabel() : null;
+    if (dl && dl.text) out.detail = String(dl.text() || "");
+  } catch (e) {}
+  if (!out.title) {
+    // Fallback for cells that use custom labels in their content view.
+    try {
+      const labels = views("UILabel");
+      const target = cell;
+      if (labels) {
+        for (let i = 0; i < labels.length; i++) {
+          try {
+            const l = labels[i];
+            if (l.superview() && l.superview().isDescendantOfView_(target)) {
+              const t = String(l.text ? (l.text() || "") : "");
+              if (!out.title && !isSerialTitle(t) && t.length > 1) out.title = t;
+              else if (!out.detail && isSerialTitle(out.title)) out.detail = t;
+            }
+          } catch (e2) {}
+        }
+      }
+    } catch (e) {}
+  }
+  return out;
+}
+
+function cellForTouchView(view) {
+  let cur = view;
+  for (let i = 0; cur && i < 8; i++) {
+    try {
+      const clsName = String(cur.class());
+      if (clsName.indexOf("Cell") >= 0) return cur;
+      if (cur.respondsToSelector_("textLabel") && cur.respondsToSelector_("detailTextLabel")) return cur;
+    } catch (e) {}
+    try { cur = cur.superview(); } catch (e) { cur = null; }
+  }
+  return null;
 }
 
 function visibleCells(table) {
@@ -93,24 +94,50 @@ function visibleCells(table) {
     const cells = table.visibleCells();
     if (cells) return cells;
   } catch (e) {}
-  try { return views("UITableViewCell"); } catch (e) { return []; }
+  return [];
+}
+
+function tableLooksLikeAbout(table) {
+  let cells;
+  try { cells = visibleCells(table); } catch (e) { return false; }
+  if (!cells || !cells.length) return false;
+  for (let i = 0; i < cells.length; i++) {
+    const texts = labelTexts(cells[i]);
+    if (isAboutTitle(texts.title)) return true;
+  }
+  return false;
+}
+
+function findAboutTable() {
+  let tables;
+  try { tables = views("UITableView"); } catch (e) { return null; }
+  if (!tables) return null;
+  for (let i = 0; i < tables.length; i++) {
+    const t = tables[i];
+    if (t && tableLooksLikeAbout(t)) return t;
+  }
+  return null;
 }
 
 function updateSerialCell(cell) {
   if (!cell) return;
   try {
-    const titleLabel = cell.textLabel();
-    const detailLabel = cell.detailTextLabel();
-    if (!titleLabel || !detailLabel) return;
-    const title = titleLabel.text();
-    if (!isSerialTitle(title)) return;
-    if (!serialHidden) {
-      const current = detailLabel.text();
-      if (!serialOriginal && current && String(current).indexOf("tap to show") < 0) serialOriginal = String(current);
-      if (serialOriginal && String(current) !== serialOriginal) detailLabel.setText_(serialOriginal);
+    const texts = labelTexts(cell);
+    if (!isSerialTitle(texts.title)) return;
+    const detail = cell.detailTextLabel ? cell.detailTextLabel() : null;
+    if (!detail) return;
+    if (serialHidden) {
+      detail.setText_("Hidden \u00B7 tap to show");
+      detail.setTextColor_(accentColor(0.95));
     } else {
-      detailLabel.setText_("Hidden \u00B7 tap to show");
+      if (!serialOriginal && texts.detail && texts.detail.indexOf("tap to show") < 0) serialOriginal = texts.detail;
+      detail.setText_(serialOriginal || texts.detail || "");
+      detail.setTextColor_(accentColor(0.92));
     }
+    try {
+      const title = cell.textLabel ? cell.textLabel() : null;
+      if (title) title.setTextColor_(color(0.96, 0.94, 1.0, 1.0));
+    } catch (e) {}
   } catch (e) {}
 }
 
@@ -123,24 +150,24 @@ function styleCell(cell, corner) {
     cell.setClipsToBounds_(true);
     cell.layer().setCornerRadius_(corner);
     cell.layer().setMasksToBounds_(true);
-    const titleLabel = cell.textLabel();
-    if (titleLabel) titleLabel.setTextColor_(color(0.96, 0.94, 1.0, 1.0));
-    const detailLabel = cell.detailTextLabel();
-    if (detailLabel) detailLabel.setTextColor_(accentColor(0.92));
+    const tl = cell.textLabel ? cell.textLabel() : null;
+    if (tl) tl.setTextColor_(color(0.96, 0.94, 1.0, 1.0));
+    const dl = cell.detailTextLabel ? cell.detailTextLabel() : null;
+    if (dl) dl.setTextColor_(accentColor(0.92));
   } catch (e) {}
   updateSerialCell(cell);
 }
 
-function styleTable(ctrl, table) {
+function styleAboutTable(table) {
+  if (!table) return;
   const cool = !!pref("cool");
-  try { ctrl.setOverrideUserInterfaceStyle_(cool ? 2 : 0); } catch (e) {}
   if (!cool) return;
+  try { table.setOverrideUserInterfaceStyle_(2); } catch (e) {}
   try { table.setBackgroundColor_(color(0.035, 0.020, 0.075, 1.0)); } catch (e) {}
   try { table.setSeparatorStyle_(0); } catch (e) {}
-  try { ctrl.view().setTintColor_(accentColor(1.0)); } catch (e) {}
+  try { table.setTintColor_(accentColor(1.0)); } catch (e) {}
 
-  const bounds = table.bounds ? table.bounds() : [0, 0, 390, 800];
-  const width = Number(bounds[2]) || 390;
+  const width = Number((table.bounds() || [0, 0, 390, 800])[2]) || 390;
   if (table !== styledTable) {
     styledTable = table;
     try {
@@ -169,18 +196,6 @@ function styleTable(ctrl, table) {
       table.setTableFooterView_(footer);
     } catch (e) {}
   }
-}
-
-function refresh() {
-  if (!on) return;
-  const ctrl = findAboutController();
-  if (!ctrl) { lastController = null; return; }
-  lastController = ctrl;
-  const table = tableOf(ctrl);
-  if (!table) return;
-  const cool = !!pref("cool");
-  styleTable(ctrl, table);
-  if (!cool) return;
   const corner = Number(pref("corner")) || 14;
   const cells = visibleCells(table);
   if (cells) for (let i = 0; i < cells.length; i++) styleCell(cells[i], corner);
@@ -188,68 +203,81 @@ function refresh() {
 
 function toggleSerial() {
   serialHidden = !serialHidden;
-  const ctrl = findAboutController();
-  if (!ctrl) return;
-  const table = tableOf(ctrl);
+  const table = findAboutTable();
   if (!table) return;
   const cells = visibleCells(table);
-  if (cells) for (let i = 0; i < cells.length; i++) {
+  if (cells) for (let i = 0; i < cells.length; i++) updateSerialCell(cells[i]);
+  log(serialHidden ? "Serial hidden" : "Serial shown");
+}
+
+function refresh() {
+  if (!on) return;
+  const table = findAboutTable();
+  if (!table) { styledTable = null; return; }
+  if (!loggedFound) { loggedFound = true; log("About screen found"); }
+  styleAboutTable(table);
+}
+
+function installHooks() {
+  try {
+    if (cls("PSGAboutController")) {
+      hook("PSGAboutController", "viewWillAppear:", (self, orig, animated) => {
+        const r = orig(animated);
+        after(0.05, refresh);
+        return r;
+      });
+      hook("PSGAboutController", "viewDidAppear:", (self, orig, animated) => {
+        const r = orig(animated);
+        after(0.05, refresh);
+        return r;
+      });
+      hook("PSGAboutController", "tableView:didSelectRowAtIndexPath:", (self, orig, table, indexPath) => {
+        if (pref("hideSerial")) {
+          try {
+            const cell = table.cellForRowAtIndexPath_(indexPath);
+            const texts = labelTexts(cell);
+            if (isSerialTitle(texts.title)) {
+              toggleSerial();
+              table.deselectRowAtIndexPath_animated_(indexPath, true);
+              return;
+            }
+          } catch (e) {}
+        }
+        return orig(table, indexPath);
+      });
+    }
+  } catch (e) { log("PSGAboutController hooks: " + e); }
+}
+
+// Touch fallback that works even when PSGAboutController is not available:
+// inspect touches inside Settings windows and toggle when a Serial cell is tapped.
+hook("UIWindow", "sendEvent:", (self, orig, event) => {
+  if (on && pref("hideSerial") && event) {
     try {
-      const cell = cells[i];
-      const label = cell.textLabel();
-      if (label && isSerialTitle(label.text())) {
-        const detail = cell.detailTextLabel();
-        if (!serialHidden) {
-          if (!serialOriginal && detail) serialOriginal = String(detail.text() || "");
-          if (detail && serialOriginal) detail.setText_(serialOriginal);
-        } else if (detail) {
-          detail.setText_("Hidden \u00B7 tap to show");
+      const set = event.touchesForWindow_(self);
+      const touches = set ? set.allObjects() : null;
+      if (touches) {
+        for (let i = 0; i < touches.length; i++) {
+          const touch = touches[i];
+          if (Number(touch.phase()) !== 3) continue; // ended
+          const v = touch.view();
+          const cell = cellForTouchView(v);
+          if (!cell) continue;
+          const texts = labelTexts(cell);
+          if (!isSerialTitle(texts.title)) continue;
+          const now = Date.now();
+          if (now - touchToggledAt < 350) continue;
+          touchToggledAt = now;
+          toggleSerial();
         }
       }
     } catch (e) {}
   }
-}
-
-function installHooks() {
-  if (hooksInstalled) return;
-  try { if (!cls("PSGAboutController")) return; } catch (e) { return; }
-  try {
-    hook("PSGAboutController", "viewWillAppear:", (self, orig, animated) => {
-      lastController = self;
-      const r = orig(animated);
-      after(0.05, () => { lastController = self; refresh(); });
-      return r;
-    });
-  } catch (e) { log("viewWillAppear hook: " + e); }
-  try {
-    hook("PSGAboutController", "viewDidAppear:", (self, orig, animated) => {
-      lastController = self;
-      const r = orig(animated);
-      after(0.05, () => { lastController = self; refresh(); });
-      return r;
-    });
-  } catch (e) { log("viewDidAppear hook: " + e); }
-  try {
-    hook("PSGAboutController", "tableView:didSelectRowAtIndexPath:", (self, orig, table, indexPath) => {
-      if (pref("hideSerial")) {
-        try {
-          const cell = table.cellForRowAtIndexPath_(indexPath);
-          const label = cell && cell.textLabel();
-          if (label && isSerialTitle(label.text())) {
-            toggleSerial();
-            table.deselectRowAtIndexPath_animated_(indexPath, true);
-            return;
-          }
-        } catch (e) {}
-      }
-      return orig(table, indexPath);
-    });
-  } catch (e) { log("didSelect hook: " + e); }
-  hooksInstalled = true;
-}
+  return orig(event);
+});
 
 installHooks();
-every(0.5, () => { installHooks(); refresh(); });
+every(0.4, () => { refresh(); });
 onPrefs(() => { styledTable = null; refresh(); });
 onSwitch(state => {
   on = state;
