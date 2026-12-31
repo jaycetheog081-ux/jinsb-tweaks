@@ -1,7 +1,7 @@
-// SafariPlus: guarded styling for recognized iOS 27 views.
+// SafariPlus — runs inside MobileSafari and styles its toolbar views.
 let enabled=true,saved=[];const targets=["BrowserToolbar","SafariToolbar"];
-function apply(){if(!enabled)return;for(const n of targets){let a;try{a=views(n);}catch(e){continue;}if(!a)continue;for(let i=0;i<a.length;i++){const v=a[i];try{if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,a:Number(v.alpha()),r:Number(v.layer().cornerRadius())});}catch(e){}}}}
-function restore(){for(const x of saved){try{x.v.setAlpha_(x.a);x.v.layer().setCornerRadius_(x.r);}catch(e){}}saved=[];}
-for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.03,apply);return r;});}catch(e){}}
-try{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}
-// Safari toolbar and global animation controls are intentionally left inert until selectors are verified.
+function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let h=false,a=1,t=[1,0,0,1,0,0];try{h=!!v.isHidden()}catch(e){}try{a=Number(v.alpha())}catch(e){}try{t=v.transform()}catch(e){}saved.push({v,h,a,t});}
+function restore(){for(const x of saved){try{x.v.setHidden_(x.h);x.v.setAlpha_(x.a);x.v.setTransform_(x.t)}catch(e){}}saved=[];}
+function apply(){if(!enabled)return;for(const n of targets){let list=[];try{list=views(n)||[]}catch(e){}for(const v of list){try{remember(v);v.setHidden_(!!pref("hideToolbar"));const z=pref("compact")?.9:1;v.setTransform_([z,0,0,z,0,0])}catch(e){}}}}
+for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}
+apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
