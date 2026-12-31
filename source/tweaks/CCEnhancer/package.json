@@ -1,0 +1,34 @@
+{
+  "id": "com.houdini27.ccenhancer",
+  "name": "CCEnhancer",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Control Center",
+  "description": "Adjusts Control Center module corner radius, opacity and visibility where supported.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Module corner radius",
+      "kind": "slider",
+      "default": 22,
+      "min": 0,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "opacity",
+      "title": "Module opacity",
+      "kind": "slider",
+      "default": 0.92,
+      "min": 0.25,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "hideLabels",
+      "title": "Hide module labels",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}
