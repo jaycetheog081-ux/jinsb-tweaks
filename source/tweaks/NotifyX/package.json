@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.notifyx",
+  "name": "NotifyX",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Notifications",
+  "description": "Adjusts notification banner corner radius and translucency for recognized banner views.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Banner corner radius",
+      "kind": "slider",
+      "default": 20,
+      "min": 0,
+      "max": 44,
+      "step": 1
+    },
+    {
+      "key": "opacity",
+      "title": "Banner opacity",
+      "kind": "slider",
+      "default": 0.96,
+      "min": 0.55,
+      "max": 1,
+      "step": 0.05
+    }
+  ]
+}
