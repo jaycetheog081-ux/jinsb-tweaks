@@ -4,7 +4,7 @@
   "version": "1.0",
   "author": "Houdini27",
   "section": "Notifications",
-  "description": "Customize notification card opacity, corner radius and spacing.",
+  "description": "Customize notification card opacity and corner radius.",
   "prefs": [
     {
       "key": "opacity",
