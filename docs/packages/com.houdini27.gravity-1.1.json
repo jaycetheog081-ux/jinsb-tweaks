@@ -1,0 +1,35 @@
+{
+ "id": "com.houdini27.gravity",
+ "name": "Gravity",
+ "version": "1.1",
+ "author": "Houdini27",
+ "description": "Temporarily disabled: the original shake hook caused SpringBoard to respring on iOS 27. Do not enable until a safe motion-event trigger is verified.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "dropDistance",
+   "title": "Drop distance",
+   "kind": "slider",
+   "default": 180,
+   "min": 60,
+   "max": 420,
+   "step": 20
+  },
+  {
+   "key": "duration",
+   "title": "Fall duration",
+   "kind": "slider",
+   "default": 0.55,
+   "min": 0.2,
+   "max": 1.2,
+   "step": 0.05
+  },
+  {
+   "key": "rotation",
+   "title": "Rotate icons while falling",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// Gravity is temporarily disabled.\n// The SBHomeScreenWindow motionEnded:withEvent: hook caused SpringBoard\n// to respring on the target iOS 27 build. No hooks or animations are installed.\nlog(\"Gravity disabled: shake hook is not safe on this iOS 27 build.\");\n"
+}
