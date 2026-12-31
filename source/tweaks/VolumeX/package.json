@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.volumex",
+  "name": "VolumeX",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Volume",
+  "description": "Styles recognized system volume HUD views with a compact scale and opacity.",
+  "prefs": [
+    {
+      "key": "scale",
+      "title": "HUD scale",
+      "kind": "slider",
+      "default": 0.82,
+      "min": 0.5,
+      "max": 1.2,
+      "step": 0.05
+    },
+    {
+      "key": "opacity",
+      "title": "HUD opacity",
+      "kind": "slider",
+      "default": 0.9,
+      "min": 0.2,
+      "max": 1,
+      "step": 0.05
+    }
+  ]
+}
