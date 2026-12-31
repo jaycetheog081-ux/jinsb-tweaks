@@ -3,7 +3,7 @@
  "name": "KeyFlow",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Tune keyboard key appearance and haptic preference where supported.",
+ "description": "Experimental keyboard appearance package. Keyboard views may not be visible to SpringBoard injection; test before relying on it.",
  "section": "Keyboard",
  "prefs": [
   {

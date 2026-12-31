@@ -236,10 +236,10 @@
    "name": "KeyFlow",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Tune keyboard key appearance and haptic preference where supported.",
+   "description": "Experimental keyboard appearance package. Keyboard views may not be visible to SpringBoard injection; test before relying on it.",
    "section": "Keyboard",
    "file": "packages/com.houdini27.keyflow-1.0.json",
-   "sha256": "8f9d84b4821a2ff8106cb7729289f64f88aaed3d62259a537e675a06e25743b5"
+   "sha256": "f71fedb8f971cdcdb5e9f0d741ab620266e3d0218fbac623431f07897c468b13"
   },
   {
    "id": "com.houdini27.launchfx",
