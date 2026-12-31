@@ -1,107 +1,84 @@
 # Houdini27 Tweaks — a jinsb source
 
-A small third-party source for [jinsb](https://github.com/34306/jinsb) on iOS 27.0–27.2.1.
+A third-party JavaScript tweak source for [jinsb](https://github.com/34306/jinsb), targeting iOS 27.0–27.2.1.
 
-## Add this source in jinsb
+## Add the source
 
-Open **jinsb → Sources → + Add a source** and enter either:
+In **jinsb → Sources → + Add a source**, add:
 
 ```
 https://jaycetheog081-ux.github.io/jinsb-tweaks/
 ```
 
-or the direct index file:
+Refresh the source after each update.
 
-```
-https://jaycetheog081-ux.github.io/jinsb-tweaks/repo.json
-```
+## Important: where tweaks run
 
-Raw GitHub fallback:
+- **SpringBoard tweaks**: install them, then enable them in the **Tweaks** tab.
+- **App-specific tweaks**: open the **Apps** tab, select the target app, and tap **Inject**. These do not run in SpringBoard.
 
-```
-https://raw.githubusercontent.com/jaycetheog081-ux/jinsb-tweaks/main/docs/repo.json
-```
-
-Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then enable them in the Tweaks tab.
+App-specific packages:
+- **AboutCustomizer** — `com.apple.Preferences`
+- **SettingsPlus** — `com.apple.Preferences`
+- **SettingsX** — `com.apple.Preferences`
+- **SafariPlus** — `com.apple.mobilesafari`
 
 ## Tweaks
 
-| Tweak | What it does | Settings |
-|---|---|---|
-| **MobileGoose** | A goose emoji walks around SpringBoard with periodic HONK bubbles; touch and drag the goose anywhere. | Speed, goose size, HONK bubbles on/off |
-| **FloatingClock** | A rounded floating clock pill over SpringBoard. | Clock size, Top/Center/Bottom, seconds, 24-hour |
-| **NoBadges** | Hides the red notification badges on Home Screen and Dock icons. | — |
-| **NoNewAppDots** | Hides the blue newly-installed / recently-updated dots beside app names and clears existing ones. | — |
-| **CleanLabels** | Hides app-name labels under Home Screen and Dock icons while keeping icons and badges. | — |
-| **DockCustomizer** | Adjusts dock background opacity and corner radius. | Opacity, radius |
-| **StatusBarCustomizer** | Hides selected status-bar items on the Home Screen. | Battery, carrier, Wi-Fi, signal, time |
-| **FolderCustomizer** | Adjusts folder surface opacity and corner radius. | Opacity, radius |
-| **IconShapes** | Changes app and folder artwork to squircle, circle, rounded, or square shapes. | Shape, radius |
-| **BatteryPill** | A rounded floating battery percentage pill with a charging bolt. | Text size, Top/Bottom, charging bolt |
-| **CCSquircle** | Makes Control Center modules more squarish while keeping rounded corners (iOS 18-style). | Maximum corner radius |
-| **AboutCustomizer** | App tweak for the Settings app: dark rounded-card About screen with a purple accent and a tap-to-hide Serial Number row for screenshots. | Card style, hide Serial on tap, corner radius, accent |
-| **CCEnhancer** | Adjusts Control Center module corner radius and opacity on recognized module views. | Radius, opacity, hide labels |
-| **Dock5** | Tunes dock icon scale and spacing presentation on supported SpringBoard dock views. | Spacing, icon scale |
-| **SwitcherPlus** | Adjusts app-switcher card opacity and corner radius on recognized card views. | Radius, opacity |
-| **NotifyX** | Adjusts notification banner opacity and corner radius. | Radius, opacity |
-| **Iconify** | Customizes Home Screen icon corner radius and scale. | Radius, scale |
-| **SpringMotion** | Adjusts Home Screen icon-layer animation speed. | Animation speed, reduce bounce |
-| **LockScreenX** | Customizes recognized Lock Screen clock/date views. | Clock scale, hide date/time |
-| **StatusPlus** | Hides selected status bar elements. | Time, battery, signal/Wi-Fi, carrier label |
-| **SettingsPlus** | Hides selected Settings rows by title. | Apple Account, Notifications, General, Privacy |
-| **ChargeFX** | Customizes recognized charging overlay views. | Hide overlay, scale, mute charging sound |
-| **AppKiller** | Experimental app-switcher cleanup scaffold; it does not terminate apps until a compatible iOS 27 API is confirmed. | Enable cleanup, keep current app |
-| **FolderFlow** | Customizes folder surfaces and icon scale. | Radius, opacity, icon scale |
-| **VolumeX** | Styles recognized volume HUD views. | HUD scale, opacity |
-| **LaunchFX** | Adjusts app icon launch animation timing where supported. | Duration, reduce animation |
-| **Ersatz** | Replaces configured text in UIKit labels, text fields and text views; inspired by Skitty's Ersatz. | Find/replace rules, case sensitivity, minimum length |
-
-Most tweaks are SpringBoard JavaScript tweaks. AboutCustomizer is an app tweak for `com.apple.Preferences` and must be injected into Settings from the Apps tab. These packages are experimental: iOS 27 private class names and selectors can change, and features that depend on unrecognized APIs may do nothing.
-
-
-## Advanced tweak collection
-
-| Tweak | Purpose |
+| Tweak | Function |
 |---|---|
-| **GhostIcons** | Icon label and opacity controls. |
-| **GridMaster** | Home Screen grid spacing and icon scale preferences. |
-| **DockGlass** | Dock transparency and corner radius. |
-| **AppLibraryPlus** | App Library appearance preferences. |
-| **ControlX** | Control Center module opacity, radius and layout preferences. |
-| **DepthX** | Lock Screen depth-layer appearance preferences. |
-| **NotiCenter** | Notification card opacity and corner radius. |
-| **KeyFlow** | Keyboard key appearance preferences. |
-| **MultiTaskX** | App-switcher card appearance. |
-| **BatteryLab** | Battery percentage and low-battery preferences. |
-| **SafariPlus** | Safari toolbar presentation preferences. |
-| **SettingsX** | Settings cell styling. |
-| **MotionLab** | Animation duration and spring preferences. |
-| **StatusKit** | Status bar visibility controls. |
-| **RetroOS** | Classic iOS-inspired surface styling. |
+| MobileGoose | Draggable goose overlay with optional HONK bubbles. |
+| FloatingClock | Floating clock pill with position, size, seconds and 24-hour settings. |
+| NoBadges | Hides Home Screen and Dock notification badges. |
+| NoNewAppDots | Hides newly-installed / updated app dots. |
+| CleanLabels | Hides Home Screen and Dock icon labels. |
+| DockCustomizer | Dock background opacity and corner radius. |
+| DockGlass | Dock background opacity and corner radius, using the dock background view. |
+| Dock5 | Scales the dock icon list. |
+| StatusBarCustomizer | Hides selected status-bar items. |
+| StatusPlus | Hides selected status-bar items. |
+| StatusKit | Hides carrier, time and battery status items. |
+| BatteryPill | Floating battery percentage pill. |
+| BatteryLab | Shows or hides the status-bar battery percentage. |
+| FolderCustomizer | Folder surface opacity and corner radius. |
+| FolderFlow | Folder surface opacity, radius and icon scale. |
+| IconShapes | Icon artwork shape and radius. |
+| Iconify | Icon artwork radius and scale. |
+| GhostIcons | Icon label visibility, artwork opacity and shadow. |
+| GridMaster | Home Screen icon-list scale. |
+| CCSquircle | Control Center module corner styling. |
+| CCEnhancer | Control Center module opacity and radius. |
+| ControlX | Control Center module opacity and radius. |
+| SwitcherPlus | App-switcher card opacity and radius. |
+| MultiTaskX | App-switcher card opacity, radius and scale. |
+| NotifyX | Notification banner opacity and radius. |
+| NotiCenter | Notification card opacity and radius. |
+| LockScreenX | Lock Screen clock/date visibility and scale. |
+| DepthX | Experimental Lock Screen wallpaper view styling. |
+| SpringMotion | Home Screen icon-layer animation speed. |
+| MotionLab | Experimental global UIView animation duration scaling. |
+| LaunchFX | Home Screen launch animation duration scaling. |
+| VolumeX | Volume HUD scale and opacity. |
+| Ersatz | Configurable text replacement in UIKit labels and text inputs. |
+| AppLibraryPlus | App Library search visibility and category-folder opacity. |
+| KeyFlow | Experimental keyboard key appearance controls; keyboard views may not be visible to SpringBoard injection. |
+| SafariPlus | Safari toolbar visibility and compact scaling (inject into Safari). |
+| SettingsPlus | Hides selected Settings rows by title (inject into Settings). |
+| SettingsX | Settings cell radius and separator visibility (inject into Settings). |
+| AboutCustomizer | Settings About screen appearance (inject into Settings). |
 
-These packages are experimental. Several options are preference scaffolds because a verified iOS 27 private API setter is not yet available; they should not be treated as fully working until tested on-device. Test one tweak at a time and disable it if it causes instability.
+**Parked / not functional yet:** AppKiller and ChargeFX are intentionally inactive. AppKiller needs a verified iOS 27 app-dismissal API; ChargeFX needs a verified charging-overlay selector. They are kept safe rather than pretending to perform those actions.
 
-## Repository layout
+## Compatibility notes
 
-```
-source/                  editable source used to build the published index
-  source.json
-  tweaks/<Name>/package.json, tweak.js, icon.png
-docs/                    published jinsb source (served by GitHub Pages)
-  repo.json
-  packages/*.json
-  icons/*.png
-  icon.png
-```
+This source uses jinsb's documented JavaScript API: `cls`, `views`, `hook`, `pref`, `onPrefs`, `onSwitch`, `after`, `every`, and `whenGone`. It does not expose UIKit globals such as `UIView` or `CGAffineTransformMakeScale`; transforms are passed as six-number arrays.
 
-Rebuild after editing `source/` using jinsb's builder:
+Private class names vary between iOS builds. Some packages are still experimental and need testing on the target device. Test one tweak at a time and disable any tweak that causes a respring or crash.
+
+## Build
 
 ```sh
 python3 ../jinsb/tools/make_source.py source -o docs
 ```
 
-Then commit `docs/` and push.
-
-## Notes
-
-These tweaks are experimental and target iOS 27 / jinsb. If a tweak misbehaves, switch it off in jinsb's Tweaks tab or remove it from Sources; overlay tweaks also disappear on respring.
+GitHub Actions rebuilds `docs/` when files in `source/` change.
