@@ -146,7 +146,7 @@
    "description": "Customize dock transparency, blur presentation and corner radius.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.dockglass-1.0.json",
-   "sha256": "342f5ad5587680ad64cfaf84cf7f0decabe719c075702ead8cec0e54559ab81f"
+   "sha256": "cfea705e3044163651469667ffa8ced58caccc505a643f560c195ccb92f87568"
   },
   {
    "id": "com.houdini27.ersatz",
@@ -198,7 +198,7 @@
    "description": "Hide icon labels and tune icon opacity and shadow visibility.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.ghosticons-1.0.json",
-   "sha256": "1f745fdfe6889cc06efae157db528a3ab9822c7f3c5044092599e5547569b7d0"
+   "sha256": "2e5ff8a5d4116a65d6991a88496adf2715ae1473a593a1f73c1a9b977a962a5b"
   },
   {
    "id": "com.houdini27.gridmaster",
