@@ -28,7 +28,7 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 
 | Tweak | What it does | Settings |
 |---|---|---|
-| **MobileGoose** | A goose emoji walks around SpringBoard with periodic HONK bubbles in a transparent overlay window. | Speed, goose size, HONK bubbles on/off |
+| **MobileGoose** | A goose emoji walks around SpringBoard with periodic HONK bubbles; touch and drag the goose anywhere. | Speed, goose size, HONK bubbles on/off |
 | **FloatingClock** | A rounded floating clock pill over SpringBoard. | Clock size, Top/Center/Bottom, seconds, 24-hour |
 | **NoBadges** | Hides the red notification badges on Home Screen and Dock icons. | — |
 | **NoNewAppDots** | Hides the blue newly-installed / recently-updated dots beside app names and clears existing ones. | — |

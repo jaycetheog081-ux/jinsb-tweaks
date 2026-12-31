@@ -4,10 +4,31 @@
   "version": "1.0",
   "author": "Houdini27 / pixelomer",
   "section": "Fun",
-  "description": "A walking goose with HONK bubbles over SpringBoard.",
+  "description": "A walking goose with HONK bubbles over SpringBoard \u2014 touch and drag the goose anywhere.",
   "prefs": [
-    { "key": "speed", "title": "Goose speed", "kind": "slider", "default": 1, "min": 0.25, "max": 3, "step": 0.25 },
-    { "key": "size", "title": "Goose size", "kind": "slider", "default": 54, "min": 30, "max": 80, "step": 2 },
-    { "key": "sound", "title": "Show HONK bubbles", "kind": "switch", "default": true }
+    {
+      "key": "speed",
+      "title": "Goose speed",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.25,
+      "max": 3,
+      "step": 0.25
+    },
+    {
+      "key": "size",
+      "title": "Goose size",
+      "kind": "slider",
+      "default": 54,
+      "min": 30,
+      "max": 80,
+      "step": 2
+    },
+    {
+      "key": "sound",
+      "title": "Show HONK bubbles",
+      "kind": "switch",
+      "default": true
+    }
   ]
 }
