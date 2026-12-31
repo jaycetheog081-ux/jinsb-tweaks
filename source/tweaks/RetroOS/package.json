@@ -1,0 +1,37 @@
+{
+  "id": "com.houdini27.retroos",
+  "name": "RetroOS",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "SpringBoard",
+  "description": "Classic iOS-inspired surface radius and icon shadow styling on recognized views.",
+  "prefs": [
+    {
+      "key": "gloss",
+      "title": "Icon gloss intensity",
+      "kind": "slider",
+      "default": 0.25,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "shadow",
+      "title": "Icon shadow intensity",
+      "kind": "slider",
+      "default": 0.35,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "radius",
+      "title": "Surface radius",
+      "kind": "slider",
+      "default": 12,
+      "min": 0,
+      "max": 30,
+      "step": 1
+    }
+  ]
+}
