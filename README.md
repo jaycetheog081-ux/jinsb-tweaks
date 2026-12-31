@@ -34,6 +34,7 @@ App-specific packages:
 | CleanLabels | Hides Home Screen and Dock icon labels. |
 | DockCustomizer | Dock background opacity and corner radius. |
 | DockGlass | Dock background opacity and corner radius, using the dock background view. |
+| iOS 6 Dock | iOS 6-inspired glass dock panel styling. |
 | Dock5 | Scales the dock icon list. |
 | StatusBarCustomizer | Hides selected status-bar items. |
 | StatusPlus | Hides selected status-bar items. |
@@ -42,6 +43,8 @@ App-specific packages:
 | BatteryLab | Shows or hides the status-bar battery percentage. |
 | FolderCustomizer | Folder surface opacity and corner radius. |
 | FolderFlow | Folder surface opacity, radius and icon scale. |
+| Bolders Reborn | Folder grid density, icon sizing and title positioning. |
+| ClassicFolders 2 | iOS 6-inspired folder surface and compact styling. |
 | IconShapes | Icon artwork shape and radius. |
 | Iconify | Icon artwork radius and scale. |
 | GhostIcons | Icon label visibility, artwork opacity and shadow. |
@@ -73,7 +76,7 @@ App-specific packages:
 
 This source uses jinsb's documented JavaScript API: `cls`, `views`, `hook`, `pref`, `onPrefs`, `onSwitch`, `after`, `every`, and `whenGone`. It does not expose UIKit globals such as `UIView` or `CGAffineTransformMakeScale`; transforms are passed as six-number arrays.
 
-Private class names vary between iOS builds. Some packages are still experimental and need testing on the target device. Test one tweak at a time and disable any tweak that causes a respring or crash.
+Private class names vary between iOS builds. Bolders Reborn, ClassicFolders 2 and iOS 6 Dock are JavaScript adaptations, not binary ports. The ClassicFolders 2 adaptation styles the existing folder presentation; it does not replace SpringBoard's folder controller with the original split-screen implementation. The iOS 6 Dock adaptation recreates the glass-panel appearance rather than the original artwork/reflection assets. Some packages are still experimental and need testing on the target device. Test one tweak at a time and disable any tweak that causes a respring or crash.
 
 ## Build
 
