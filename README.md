@@ -51,6 +51,14 @@ Bolders Reborn, ClassicFolders 2 and iOS 6 Dock are JavaScript adaptations, not 
 
 Test one tweak at a time. If SpringBoard starts respringing or behaving incorrectly, disable the most recently enabled tweak first.
 
+## Velvet - Liquid Glass port
+
+The **Velvet** package is an experimental iOS 27 adaptation for jinsb. It currently styles recognized notification surfaces with configurable corner radius, optional translucent tint derived from an icon view's tint color, optional border and optional glow. It restores the original view properties when disabled or when preferences change.
+
+This is not a complete port of the native Velvet - Liquid Glass release: it does not yet implement icon-palette sampling, per-app profiles, the native Settings pane, live test banner, import/export, or custom title/message/time colors. It is not device-verified on iOS 27. Enable it by itself first; do not run it alongside **NotifyX**, which also changes notification banner appearance.
+
+Upstream reference: [sahinkaa/VelvetLiquidGlass](https://github.com/sahinkaa/VelvetLiquidGlass). The upstream release is a native Theos tweak for iOS 26, not a jinsb JavaScript package.
+
 ## Build
 
 ```sh
