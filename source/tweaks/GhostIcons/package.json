@@ -1,0 +1,31 @@
+{
+  "id": "com.houdini27.ghosticons",
+  "name": "GhostIcons",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "SpringBoard",
+  "description": "Hide icon labels and tune icon opacity and shadow visibility.",
+  "prefs": [
+    {
+      "key": "hideLabels",
+      "title": "Hide icon labels",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "opacity",
+      "title": "Icon opacity",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.35,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "hideShadows",
+      "title": "Hide icon shadows",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}
