@@ -1,0 +1,20 @@
+{
+ "id": "com.houdini27.squarelock",
+ "name": "SquareLock",
+ "version": "0.1",
+ "author": "Houdini27",
+ "description": "Removes the rounded lock-screen sheet corners during the lock-screen presentation and dismissal animation.",
+ "section": "Lock Screen",
+ "prefs": [
+  {
+   "key": "cornerRadius",
+   "title": "Corner radius",
+   "kind": "slider",
+   "default": 0,
+   "min": 0,
+   "max": 24,
+   "step": 1
+  }
+ ],
+ "script": "// SquareLock — square the lock-screen surface during presentation/dismissal.\n// Targets the lock-screen cover-sheet view itself, not notification cards or widgets.\nlet enabled = true;\nlet saved = [];\n\nconst targets = [\n  \"CSCoverSheetView\",\n  \"SBLockScreenView\"\n];\n\nfunction same(a, b) {\n  try { return a && b && a.isEqual_(b); } catch (e) { return a === b; }\n}\n\nfunction remember(view) {\n  if (saved.some(x => same(x.view, view))) return;\n  try {\n    const layer = view.layer();\n    if (!layer) return;\n    saved.push({\n      view,\n      radius: Number(layer.cornerRadius()),\n      masks: !!layer.masksToBounds(),\n      continuous: !!layer.cornerCurve()\n    });\n  } catch (e) {}\n}\n\nfunction restore() {\n  for (const item of saved) {\n    try {\n      const layer = item.view.layer();\n      layer.setCornerRadius_(item.radius);\n      layer.setMasksToBounds_(item.masks);\n    } catch (e) {}\n  }\n  saved = [];\n}\n\nfunction apply() {\n  if (!enabled) return;\n  let radius = Number(pref(\"cornerRadius\"));\n  if (!Number.isFinite(radius)) radius = 0;\n  radius = Math.max(0, Math.min(24, radius));\n\n  for (const name of targets) {\n    let list = [];\n    try { list = views(name) || []; } catch (e) {}\n    for (const view of list) {\n      try {\n        const layer = view.layer();\n        if (!layer) continue;\n        remember(view);\n        layer.setCornerRadius_(radius);\n        if (radius === 0) layer.setMasksToBounds_(false);\n      } catch (e) {}\n    }\n  }\n}\n\nfor (const name of targets) {\n  try {\n    if (cls(name)) {\n      hook(name, \"layoutSubviews\", (self, orig) => {\n        const result = orig();\n        after(0.02, apply);\n        return result;\n      });\n    }\n  } catch (e) {}\n}\n\napply();\nonPrefs(() => {\n  restore();\n  apply();\n});\nonSwitch(state => {\n  enabled = state;\n  if (state) apply();\n  else restore();\n});\n"
+}

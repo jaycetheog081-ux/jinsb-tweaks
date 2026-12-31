@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks.",
+ "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks. Includes SquareLock for squared lock-screen presentation and dismissal edges.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -426,6 +426,16 @@
    "section": "Animations",
    "file": "packages/com.houdini27.springmotion-1.0.json",
    "sha256": "ebf1dca2a0b2411a14ae8022d81f7621022cf42a688edb3fccd51cd6cc42646f"
+  },
+  {
+   "id": "com.houdini27.squarelock",
+   "name": "SquareLock",
+   "version": "0.1",
+   "author": "Houdini27",
+   "description": "Removes the rounded lock-screen sheet corners during the lock-screen presentation and dismissal animation.",
+   "section": "Lock Screen",
+   "file": "packages/com.houdini27.squarelock-0.1.json",
+   "sha256": "98aa5f2ccbf357bceb45a037b199c3f6ee9c9f464835a8ceed3a8667b69db16c"
   },
   {
    "id": "com.houdini27.statusbarcustomizer",
