@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Experimental iOS 27 jinsb tweak source. Includes existing SpringBoard, Control Center, Lock Screen and utility tweaks plus GhostIcons, GridMaster, DockGlass, AppLibraryPlus, ControlX, DepthX, NotiCenter, KeyFlow, MultiTaskX, BatteryLab, SafariPlus, SettingsX, MotionLab, StatusKit and RetroOS.",
+ "description": "iOS 27 jinsb tweak source. SpringBoard tweaks and app-specific tweaks for Settings and Safari. Some packages remain experimental; AppKiller and ChargeFX are parked pending verified APIs.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -112,10 +112,10 @@
    "name": "DepthX",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Adjust Lock Screen depth-effect layer visibility and wallpaper presentation where exposed.",
+   "description": "Experimental Lock Screen wallpaper view styling; class availability varies by iOS 27 build.",
    "section": "Lock Screen",
    "file": "packages/com.houdini27.depthx-1.0.json",
-   "sha256": "d39a125a3d332d7d7292938e76866c3b3d572309e846b94142e1d3f96e64fbbc"
+   "sha256": "1b3d2368d44b41d2e37b26f74c43c0f37789496462ef11567f2500306655f77c"
   },
   {
    "id": "com.houdini27.dock5",
@@ -277,10 +277,10 @@
    "name": "MotionLab",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Animation duration and spring intensity preferences; no global animation swizzle is applied.",
+   "description": "Scales standard UIView animation durations. Experimental global SpringBoard animation hook.",
    "section": "System",
    "file": "packages/com.houdini27.motionlab-1.0.json",
-   "sha256": "d32a34ce96056bccb0bcdabe3494e50d7b0594b59d5f3568339667c70c048369"
+   "sha256": "5fbbe59fa4cebe65bcb0992d18e4fbc84443478ed103db47cddeac98bf53414d"
   },
   {
    "id": "com.houdini27.multitaskx",
