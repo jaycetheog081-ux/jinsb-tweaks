@@ -4,7 +4,7 @@
   "version": "1.0",
   "author": "Houdini27",
   "section": "Control Center",
-  "description": "Adjusts Control Center module corner radius, opacity and visibility where supported.",
+  "description": "Adjust opacity and corner radius on recognized Control Center module views.",
   "prefs": [
     {
       "key": "radius",
@@ -23,12 +23,6 @@
       "min": 0.25,
       "max": 1,
       "step": 0.05
-    },
-    {
-      "key": "hideLabels",
-      "title": "Hide module labels",
-      "kind": "switch",
-      "default": false
     }
   ]
 }
