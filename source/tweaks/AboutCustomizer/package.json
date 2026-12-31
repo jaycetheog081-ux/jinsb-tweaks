@@ -1,0 +1,16 @@
+{
+  "id": "com.houdini27.aboutcustomizer",
+  "name": "AboutCustomizer",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Settings",
+  "app": "com.apple.Preferences",
+  "description": "Restyles the Settings About screen as dark rounded cards with a purple Houdini accent, and lets you tap Serial Number to hide it for screenshots.",
+  "prefs": [
+    { "key": "cool", "title": "Dark rounded-card style", "kind": "switch", "default": true },
+    { "key": "hideSerial", "title": "Tap Serial Number to hide it", "kind": "switch", "default": true },
+    { "key": "corner", "title": "Card corner radius", "kind": "slider", "default": 14, "min": 8, "max": 26, "step": 1 },
+    { "key": "accent", "title": "Accent", "kind": "choice", "options": ["Purple", "Blue", "Pink", "Green"], "default": "Purple" },
+    { "kind": "note", "title": "Tap Serial Number once to hide its value; tap again to show it. Reopen Settings after changing these settings." }
+  ]
+}

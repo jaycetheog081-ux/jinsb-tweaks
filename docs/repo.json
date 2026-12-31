@@ -1,7 +1,19 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Extra jinsb SpringBoard tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, NoBadges, NoNewAppDots and CleanLabels.",
+ "description": "Extra jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots and CleanLabels.",
  "packages": [
+  {
+   "id": "com.houdini27.aboutcustomizer",
+   "name": "AboutCustomizer",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Restyles the Settings About screen as dark rounded cards with a purple Houdini accent, and lets you tap Serial Number to hide it for screenshots.",
+   "section": "Settings",
+   "app": "com.apple.Preferences",
+   "file": "packages/com.houdini27.aboutcustomizer-1.0.json",
+   "sha256": "e50bda4fe347424d8d93407f2fbc00eca15ea27c4bbf72ef1c4877a787afcefb",
+   "icon": "icons/com.houdini27.aboutcustomizer.png"
+  },
   {
    "id": "com.houdini27.batterypill",
    "name": "BatteryPill",
