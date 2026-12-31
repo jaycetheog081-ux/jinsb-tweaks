@@ -25,5 +25,5 @@
    "step": 0.05
   }
  ],
- "script": "// MotionLab — scale standard UIView animation durations.\nlet enabled=true;\nfunction install(){try{if(!cls(\"UIView\"))return;hook(\"+UIView\",\"animateWithDuration:animations:\",(self,orig,duration,animations)=>{if(!enabled)return orig(duration,animations);const factor=Math.max(.25,Math.min(2,Number(pref(\"duration\"))||1));return orig(duration*factor,animations)})}catch(e){log(\"MotionLab hook unavailable: \"+e)}}\ninstall();onPrefs(()=>{});onSwitch(s=>{enabled=s});\n"
+ "script": "// MotionLab is temporarily parked.\n// A global +UIView animation hook affects every animation in SpringBoard and\n// can conflict with LaunchFX. No global animation hook is installed.\nlog(\"MotionLab disabled: global animation hook removed pending a scoped animation API.\");\n"
 }
