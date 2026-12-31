@@ -273,6 +273,16 @@
    "icon": "icons/com.houdini27.mobilegoose.png"
   },
   {
+   "id": "com.houdini27.motionlab",
+   "name": "MotionLab",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Animation duration and spring intensity preferences; no global animation swizzle is applied.",
+   "section": "System",
+   "file": "packages/com.houdini27.motionlab-1.0.json",
+   "sha256": "819fe941bbc33c4ca917dabc6713818280b6eb286493f762a342baa454c01576"
+  },
+  {
    "id": "com.houdini27.multitaskx",
    "name": "MultiTaskX",
    "version": "1.0",
