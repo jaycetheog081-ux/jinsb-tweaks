@@ -335,6 +335,16 @@
    "sha256": "ef87f3514cfa0ae85c332c8f6920b51b98511e6fc735fdc2d8b9beb888ed1e3e"
   },
   {
+   "id": "com.houdini27.retroos",
+   "name": "RetroOS",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Classic iOS-inspired surface radius and icon shadow styling on recognized views.",
+   "section": "SpringBoard",
+   "file": "packages/com.houdini27.retroos-1.0.json",
+   "sha256": "ed57171e283b5e0754ac8dc996351d1347e2b97cd6060aef6b15d538333b29a9"
+  },
+  {
    "id": "com.houdini27.safariplus",
    "name": "SafariPlus",
    "version": "1.0",
