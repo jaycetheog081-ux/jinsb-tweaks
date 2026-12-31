@@ -1,8 +1,8 @@
-// Iconify — icon artwork presentation controls with original-state restoration.
+// Iconify — adjust icon artwork corner radius and scale.
 let enabled=true,saved=[];
 const targets=["SBIconImageView","SBFolderIconImageView"];
-function remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let r=0,m=false;try{r=Number(v.layer().cornerRadius());}catch(e){}try{m=!!v.layer().masksToBounds();}catch(e){}saved.push({view:v,r,m});}
-function restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.layer().setCornerRadius_(x.r);x.view.layer().setMasksToBounds_(x.m);x.view.setTransform_([1,0,0,1,0,0]);}catch(e){}}saved=[];}
-function apply(){if(!enabled)return;const r=Math.max(0,Math.min(48,Number(pref("radius"))||22)),s=Math.max(.8,Math.min(1.1,Number(pref("scale"))||1));for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);v.layer().setCornerRadius_(r);v.layer().setMasksToBounds_(true);v.setTransform_(cls("CGAffineTransform").makeScale_(s,s));}catch(e){}}}}
-for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}
-apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});
+function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let r=0,m=false,t=[1,0,0,1,0,0];try{r=Number(v.layer().cornerRadius())}catch(e){}try{m=!!v.layer().masksToBounds()}catch(e){}try{t=v.transform()}catch(e){}saved.push({v,r,m,t});}
+function restore(){for(const x of saved){try{x.v.layer().setCornerRadius_(x.r);x.v.layer().setMasksToBounds_(x.m);x.v.setTransform_(x.t)}catch(e){}}saved=[];}
+function apply(){if(!enabled)return;const r=Math.max(0,Math.min(48,Number(pref("radius"))||22)),z=Math.max(.8,Math.min(1.1,Number(pref("scale"))||1));for(const n of targets){let list=[];try{list=views(n)||[]}catch(e){}for(const v of list){try{remember(v);v.layer().setCornerRadius_(r);v.layer().setMasksToBounds_(true);v.setTransform_([z,0,0,z,0,0])}catch(e){}}}}
+for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}
+apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
