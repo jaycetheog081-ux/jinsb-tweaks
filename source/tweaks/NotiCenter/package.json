@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.noticenter",
+  "name": "NotiCenter",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Notifications",
+  "description": "Customize notification card opacity, corner radius and spacing.",
+  "prefs": [
+    {
+      "key": "opacity",
+      "title": "Card opacity",
+      "kind": "slider",
+      "default": 0.94,
+      "min": 0.2,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "radius",
+      "title": "Card corner radius",
+      "kind": "slider",
+      "default": 20,
+      "min": 0,
+      "max": 48,
+      "step": 1
+    }
+  ]
+}
