@@ -46,6 +46,5 @@ for(const n of ["SBFloatyFolderView","SBFolderBackgroundView","SBFolderIconBackg
   try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.03,apply);return r;})}catch(e){}
 }
 apply();
-every(2,apply);
 onPrefs(()=>{restore();apply()});
 onSwitch(s=>{enabled=s;if(s)apply();else restore()});
