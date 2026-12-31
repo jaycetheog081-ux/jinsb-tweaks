@@ -60,10 +60,10 @@
    "name": "CCEnhancer",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Adjusts Control Center module corner radius, opacity and visibility where supported.",
+   "description": "Adjust opacity and corner radius on recognized Control Center module views.",
    "section": "Control Center",
    "file": "packages/com.houdini27.ccenhancer-1.0.json",
-   "sha256": "c6a89ec57ac53259de3e498f8d8b8cfbfd7bc473616067020c09d1351535f11c"
+   "sha256": "9701f8c30b91ab87b8f4bcbdbbb482c5c4c01f9300821ea2e5af86d23b8e4183"
   },
   {
    "id": "com.houdini27.ccsquircle",
@@ -102,10 +102,10 @@
    "name": "ControlX",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Advanced Control Center module styling: opacity, radius, spacing and label visibility.",
+   "description": "Adjust opacity and corner radius on recognized Control Center module views.",
    "section": "Control Center",
    "file": "packages/com.houdini27.controlx-1.0.json",
-   "sha256": "8ecb9f95db20cdd3b4945e4feccdf3d19ae73f881e6358aae41cf75e7b8f993e"
+   "sha256": "7cc84c929ae9adf9b57848a45a2cdaed97663531b0f31e677299d5ee1ba3bdb0"
   },
   {
    "id": "com.houdini27.depthx",
@@ -122,10 +122,10 @@
    "name": "Dock5",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Enables a five-icon dock layout where the current SpringBoard layout class supports it, with optional compact spacing.",
+   "description": "Scale the dock icon list without changing app assignments.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.dock5-1.0.json",
-   "sha256": "ee3a39b6170ae5ae24cc6a2130058a1418dedd60eed46e1341605b1531bcc045"
+   "sha256": "23e39fd0854708d5d8a7f9bc6ba664c6106a6cefb159f83f196c8eea002dcfbf"
   },
   {
    "id": "com.houdini27.dockcustomizer",
