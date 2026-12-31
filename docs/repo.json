@@ -208,7 +208,7 @@
    "description": "Adjust Home Screen icon grid spacing and layout margins on supported icon lists.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.gridmaster-1.0.json",
-   "sha256": "8e3edc0e53a9a61f7b7846e346f10b6014c45150efc2c50b0aa2d0b0c0fc6607"
+   "sha256": "84a12b48199939b7c8c6d479b9b0168261d93737a1b74aa490d63f821ec4be12"
   },
   {
    "id": "com.houdini27.iconshapes",
