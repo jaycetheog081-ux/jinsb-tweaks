@@ -1,0 +1,12 @@
+{
+  "id": "com.houdini27.ccsquircle",
+  "name": "CCSquircle",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Control Center",
+  "description": "Makes Control Center modules more squarish while keeping rounded corners, closer to the iOS 18 look.",
+  "prefs": [
+    { "key": "radius", "title": "Maximum corner radius (pt)", "kind": "slider", "default": 24, "min": 12, "max": 40, "step": 1 },
+    { "kind": "note", "title": "Smaller values look squarer. Only corners larger than this are reduced; small round controls stay round." }
+  ]
+}

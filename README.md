@@ -34,6 +34,7 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 | **NoNewAppDots** | Hides the blue newly-installed / recently-updated dots beside app names and clears existing ones. | — |
 | **CleanLabels** | Hides app-name labels under Home Screen and Dock icons while keeping icons and badges. | — |
 | **BatteryPill** | A rounded floating battery percentage pill with a charging bolt. | Text size, Top/Bottom, charging bolt |
+| **CCSquircle** | Makes Control Center modules more squarish while keeping rounded corners (iOS 18-style). | Maximum corner radius |
 
 All tweaks are SpringBoard JavaScript tweaks (no app injection) and use jinsb's normal tweak lifecycle, preferences and on/off cleanup.
 

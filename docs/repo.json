@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Extra jinsb SpringBoard tweaks: MobileGoose, FloatingClock, BatteryPill, NoBadges, NoNewAppDots and CleanLabels.",
+ "description": "Extra jinsb SpringBoard tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, NoBadges, NoNewAppDots and CleanLabels.",
  "packages": [
   {
    "id": "com.houdini27.batterypill",
@@ -12,6 +12,16 @@
    "file": "packages/com.houdini27.batterypill-1.0.json",
    "sha256": "0d8bcbf568bdc11c694b8fb9431da57ecef78f8b59c9403633fbcb6379e850c4",
    "icon": "icons/com.houdini27.batterypill.png"
+  },
+  {
+   "id": "com.houdini27.ccsquircle",
+   "name": "CCSquircle",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Makes Control Center modules more squarish while keeping rounded corners, closer to the iOS 18 look.",
+   "section": "Control Center",
+   "file": "packages/com.houdini27.ccsquircle-1.0.json",
+   "sha256": "5572dc280f7a68214218d7ce5139ee57128516495cdd1a41857f403e1a87e148"
   },
   {
    "id": "com.houdini27.cleanlabels",
