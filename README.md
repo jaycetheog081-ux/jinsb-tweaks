@@ -58,6 +58,29 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 
 Most tweaks are SpringBoard JavaScript tweaks. AboutCustomizer is an app tweak for `com.apple.Preferences` and must be injected into Settings from the Apps tab. These packages are experimental: iOS 27 private class names and selectors can change, and features that depend on unrecognized APIs may do nothing.
 
+
+## Advanced tweak collection
+
+| Tweak | Purpose |
+|---|---|
+| **GhostIcons** | Icon label and opacity controls. |
+| **GridMaster** | Home Screen grid spacing and icon scale preferences. |
+| **DockGlass** | Dock transparency and corner radius. |
+| **AppLibraryPlus** | App Library appearance preferences. |
+| **ControlX** | Control Center module opacity, radius and layout preferences. |
+| **DepthX** | Lock Screen depth-layer appearance preferences. |
+| **NotiCenter** | Notification card opacity and corner radius. |
+| **KeyFlow** | Keyboard key appearance preferences. |
+| **MultiTaskX** | App-switcher card appearance. |
+| **BatteryLab** | Battery percentage and low-battery preferences. |
+| **SafariPlus** | Safari toolbar presentation preferences. |
+| **SettingsX** | Settings cell styling. |
+| **MotionLab** | Animation duration and spring preferences. |
+| **StatusKit** | Status bar visibility controls. |
+| **RetroOS** | Classic iOS-inspired surface styling. |
+
+These packages are experimental. Several options are preference scaffolds because a verified iOS 27 private API setter is not yet available; they should not be treated as fully working until tested on-device. Test one tweak at a time and disable it if it causes instability.
+
 ## Repository layout
 
 ```
