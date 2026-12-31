@@ -188,7 +188,7 @@
    "description": "Customizes folder surface shape, opacity and icon grid scale.",
    "section": "Folders",
    "file": "packages/com.houdini27.folderflow-1.0.json",
-   "sha256": "f5015ce3d53ef4c8fac4511e8d927f4e8ffaf3c61c9bb577f4285dbe1e084e79"
+   "sha256": "9d1d115176985a20132c41581f81299196169cb06c55d4eb6e0885083c12f664"
   },
   {
    "id": "com.houdini27.ghosticons",
@@ -259,7 +259,7 @@
    "description": "Customizes recognized Lock Screen clock and date views.",
    "section": "Lock Screen",
    "file": "packages/com.houdini27.lockscreenx-1.0.json",
-   "sha256": "8dcf613949a1d426b5670c7b6b0d51658a4c1f8a8bf65ed7bb715791dcd78751"
+   "sha256": "7bec11e0e31fcafce4beaf722c7f13e9295a8198b7d76b943c326b2259e940a9"
   },
   {
    "id": "com.houdini27.mobilegoose",
@@ -433,7 +433,7 @@
    "description": "Styles recognized system volume HUD views with a compact scale and opacity.",
    "section": "Volume",
    "file": "packages/com.houdini27.volumex-1.0.json",
-   "sha256": "c01dab6540542398e60c930a821c2f6f13a9e36768e844cdf8abfab5cbdf0f44"
+   "sha256": "64bed66130cbba0ee192be56c0eb6a4f65e26525aa2b3133948119b93bb98b1c"
   }
  ],
  "icon": "icon.png"
