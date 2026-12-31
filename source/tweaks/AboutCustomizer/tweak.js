@@ -14,7 +14,7 @@ let styledTable = null;
 let serialHidden = false;
 let serialOriginal = null;
 let loggedFound = false;
-let touchToggledAt = 0;
+let lastToggleAt = 0;
 
 function accent() {
   return ACCENTS[String(pref("accent") || "Purple")] || ACCENTS.Purple;
@@ -63,7 +63,7 @@ function labelTexts(cell) {
         for (let i = 0; i < labels.length; i++) {
           try {
             const l = labels[i];
-            if (l.superview() && l.superview().isDescendantOfView_(target)) {
+            if (l.isDescendantOfView_(target)) {
               const t = String(l.text ? (l.text() || "") : "");
               if (!out.title && !isSerialTitle(t) && t.length > 1) out.title = t;
               else if (!out.detail && isSerialTitle(out.title)) out.detail = t;
@@ -202,6 +202,9 @@ function styleAboutTable(table) {
 }
 
 function toggleSerial() {
+  const now = Date.now();
+  if (now - lastToggleAt < 400) return;
+  lastToggleAt = now;
   serialHidden = !serialHidden;
   const table = findAboutTable();
   if (!table) return;
@@ -265,9 +268,6 @@ hook("UIWindow", "sendEvent:", (self, orig, event) => {
           if (!cell) continue;
           const texts = labelTexts(cell);
           if (!isSerialTitle(texts.title)) continue;
-          const now = Date.now();
-          if (now - touchToggledAt < 350) continue;
-          touchToggledAt = now;
           toggleSerial();
         }
       }

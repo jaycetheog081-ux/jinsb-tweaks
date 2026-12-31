@@ -5,13 +5,13 @@
   {
    "id": "com.houdini27.aboutcustomizer",
    "name": "AboutCustomizer",
-   "version": "1.1",
+   "version": "1.2",
    "author": "Houdini27",
    "description": "Restyles the Settings About screen as dark rounded cards with a purple Houdini accent, and lets you tap Serial Number to hide it for screenshots.",
    "section": "Settings",
    "app": "com.apple.Preferences",
-   "file": "packages/com.houdini27.aboutcustomizer-1.1.json",
-   "sha256": "b4597bcc7013cd34f712873bd825c47813cf8e887df8d513c6c0d46572bcf83f",
+   "file": "packages/com.houdini27.aboutcustomizer-1.2.json",
+   "sha256": "e04a9cb8b70ea2ad5b9d6c3e1c6bbaf46a246d3d78307b376cc32e4f7bde6ca4",
    "icon": "icons/com.houdini27.aboutcustomizer.png"
   },
   {
