@@ -141,6 +141,16 @@
    "sha256": "f5015ce3d53ef4c8fac4511e8d927f4e8ffaf3c61c9bb577f4285dbe1e084e79"
   },
   {
+   "id": "com.houdini27.ghosticons",
+   "name": "GhostIcons",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hide icon labels and tune icon opacity and shadow visibility.",
+   "section": "SpringBoard",
+   "file": "packages/com.houdini27.ghosticons-1.0.json",
+   "sha256": "360d209976ee79495517c2b7d7e2c93e0db01b35fd36cbfded0f792729417f38"
+  },
+  {
    "id": "com.houdini27.iconshapes",
    "name": "IconShapes",
    "version": "1.0",

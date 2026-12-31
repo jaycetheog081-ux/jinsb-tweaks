@@ -1,0 +1,32 @@
+{
+ "id": "com.houdini27.ghosticons",
+ "name": "GhostIcons",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Hide icon labels and tune icon opacity and shadow visibility.",
+ "section": "SpringBoard",
+ "prefs": [
+  {
+   "key": "hideLabels",
+   "title": "Hide icon labels",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "opacity",
+   "title": "Icon opacity",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.35,
+   "max": 1,
+   "step": 0.05
+  },
+  {
+   "key": "hideShadows",
+   "title": "Hide icon shadows",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// GhostIcons — guarded UIKit/SpringBoard styling hooks for iOS 27.\nlet enabled=true;const saved=[];const targets=[\"SBIconView\",\"SBIconLabelImageView\"];\nfunction remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let alpha=1,radius=0,scale=1;try{alpha=Number(v.alpha());}catch(e){}try{radius=Number(v.layer().cornerRadius());}catch(e){}try{scale=Number(v.transform().a());}catch(e){}saved.push({view:v,alpha,radius,scale});}\nfunction restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.alpha);x.view.layer().setCornerRadius_(x.radius);x.view.setTransform_(CGAffineTransformMakeScale(x.scale,x.scale));}catch(e){}}saved.length=0;}\nfunction apply(){if(!enabled)return;for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);const l=v.layer();\nif(pref(\"hideLabels\")){try{const s=v.subviews();for(let j=0;j<s.count();j++){const q=s.objectAtIndex_(j);if(String(q.$className||\"\").includes(\"Label\"))q.setHidden_(true);}}catch(e){}}v.setAlpha_(Number(pref(\"opacity\"))||1);\n}catch(e){}}}}\nfor(const n of targets){try{if(cls(n))hook(n,\"layoutSubviews\",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}\ntry{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}\n"
+}
