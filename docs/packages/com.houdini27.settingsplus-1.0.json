@@ -3,8 +3,9 @@
  "name": "SettingsPlus",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Hides selected Settings sections by matching their visible titles.",
+ "description": "Hide selected Settings rows. Runs in Settings and must be injected from jinsb's Apps tab.",
  "section": "Settings",
+ "app": "com.apple.Preferences",
  "prefs": [
   {
    "key": "hideAppleAccount",

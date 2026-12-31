@@ -360,10 +360,11 @@
    "name": "SettingsPlus",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Hides selected Settings sections by matching their visible titles.",
+   "description": "Hide selected Settings rows. Runs in Settings and must be injected from jinsb's Apps tab.",
    "section": "Settings",
+   "app": "com.apple.Preferences",
    "file": "packages/com.houdini27.settingsplus-1.0.json",
-   "sha256": "0ff840a2818ea27bea1013192e53fb7b0ed5675aa6ebf5ddf263cf47915be99f"
+   "sha256": "637679a53c45adfd7b2dd8b032a029e158d5b0c79430c3be4b10c838c9636d13"
   },
   {
    "id": "com.houdini27.settingsx",
