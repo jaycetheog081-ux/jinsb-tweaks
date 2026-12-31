@@ -19,10 +19,10 @@
    "name": "AppKiller",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Experimental app-switcher cleanup scaffold. It does not terminate apps until a compatible iOS 27 switcher dismissal API is confirmed.",
+   "description": "Disabled placeholder: a safe close-all implementation requires a verified iOS 27 app-dismissal API. No apps are terminated.",
    "section": "App Switcher",
    "file": "packages/com.houdini27.appkiller-1.0.json",
-   "sha256": "f59bcf1ae4fb08514d29c828c95cb17dec86625e5a2581d7be42dee50759fb9c"
+   "sha256": "70da2ee4cad16c585c4a316aef5ed7c28f10b08ec046ecc8dfa6b630b781e57e"
   },
   {
    "id": "com.houdini27.applibraryplus",
