@@ -5,4 +5,4 @@ function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let r=0,m=false,t=
 function restore(){for(const x of saved){try{x.v.layer().setCornerRadius_(x.r);x.v.layer().setMasksToBounds_(x.m);x.v.setTransform_(x.t)}catch(e){}}saved=[];}
 function apply(){if(!enabled)return;const r=Math.max(0,Math.min(48,Number(pref("radius"))||22)),z=Math.max(.8,Math.min(1.1,Number(pref("scale"))||1));for(const n of targets){let list=[];try{list=views(n)||[]}catch(e){}for(const v of list){try{remember(v);v.layer().setCornerRadius_(r);v.layer().setMasksToBounds_(true);v.setTransform_([z,0,0,z,0,0])}catch(e){}}}}
 for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}
-apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
+apply();onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
