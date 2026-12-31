@@ -1,0 +1,25 @@
+{
+  "id": "com.houdini27.batterylab",
+  "name": "BatteryLab",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Status Bar",
+  "description": "Expose battery percentage and low-battery threshold preferences.",
+  "prefs": [
+    {
+      "key": "showPercent",
+      "title": "Show percentage",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "lowAlert",
+      "title": "Low battery alert threshold",
+      "kind": "slider",
+      "default": 20,
+      "min": 5,
+      "max": 50,
+      "step": 5
+    }
+  ]
+}
