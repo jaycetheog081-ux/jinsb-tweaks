@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Extra jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots, CleanLabels, DockCustomizer, StatusBarCustomizer, FolderCustomizer and IconShapes.",
+ "description": "iOS 27 jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots, CleanLabels, DockCustomizer, StatusBarCustomizer, FolderCustomizer, IconShapes, CCEnhancer, Dock5, SwitcherPlus, NotifyX, Iconify and SpringMotion.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -11,7 +11,7 @@
    "section": "Settings",
    "app": "com.apple.Preferences",
    "file": "packages/com.houdini27.aboutcustomizer-1.2.json",
-   "sha256": "4b7e69f709ba18d8ef5a7d92fe923667b17fff208e3a6449110137434e52ce96",
+   "sha256": "e04a9cb8b70ea2ad5b9d6c3e1c6bbaf46a246d3d78307b376cc32e4f7bde6ca4",
    "icon": "icons/com.houdini27.aboutcustomizer.png"
   },
   {
@@ -22,8 +22,18 @@
    "description": "A floating battery percentage pill with a charging bolt, over SpringBoard.",
    "section": "Status",
    "file": "packages/com.houdini27.batterypill-1.0.json",
-   "sha256": "c5b1901959fac2e1f50b51de81cb353ab243d55af1331e072096c943d4dc70ee",
+   "sha256": "0d8bcbf568bdc11c694b8fb9431da57ecef78f8b59c9403633fbcb6379e850c4",
    "icon": "icons/com.houdini27.batterypill.png"
+  },
+  {
+   "id": "com.houdini27.ccenhancer",
+   "name": "CCEnhancer",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjusts Control Center module corner radius, opacity and visibility where supported.",
+   "section": "Control Center",
+   "file": "packages/com.houdini27.ccenhancer-1.0.json",
+   "sha256": "c6a89ec57ac53259de3e498f8d8b8cfbfd7bc473616067020c09d1351535f11c"
   },
   {
    "id": "com.houdini27.ccsquircle",
@@ -33,7 +43,7 @@
    "description": "Makes Control Center modules more squarish while keeping rounded corners, closer to the iOS 18 look.",
    "section": "Control Center",
    "file": "packages/com.houdini27.ccsquircle-1.0.json",
-   "sha256": "c1faadb0c3f24b660a0ee6667cfcc28b9ec2930c310bfc85aab2aa5b45ad616b",
+   "sha256": "5572dc280f7a68214218d7ce5139ee57128516495cdd1a41857f403e1a87e148",
    "icon": "icons/com.houdini27.ccsquircle.png"
   },
   {
@@ -44,52 +54,18 @@
    "description": "Hides app-name labels under Home Screen and Dock icons while keeping icons and badges.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.cleanlabels-1.0.json",
-   "sha256": "050b4d3d54516df8a744a269a06f0dfb9b1050f034dadeae1d10768d3b50d1bb",
+   "sha256": "e0fec5d13a118f55c15c1314079770a0aeed0a2a721eb4479042080607ca17fd",
    "icon": "icons/com.houdini27.cleanlabels.png"
   },
   {
-   "id": "com.houdini27.floatingclock",
-   "name": "FloatingClock",
+   "id": "com.houdini27.dock5",
+   "name": "Dock5",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "A floating clock overlay on SpringBoard with size, position, seconds and 24-hour options.",
-   "section": "Status",
-   "file": "packages/com.houdini27.floatingclock-1.0.json",
-   "sha256": "d3f18e1aeec1bd3d2b8731207a5b63fa70340ffe4cab6c12899ad9b3b637911f",
-   "icon": "icons/com.houdini27.floatingclock.png"
-  },
-  {
-   "id": "com.houdini27.mobilegoose",
-   "name": "MobileGoose",
-   "version": "1.1",
-   "author": "Houdini27 / pixelomer",
-   "description": "A walking goose with HONK bubbles over SpringBoard — touch and drag the goose anywhere.",
-   "section": "Fun",
-   "file": "packages/com.houdini27.mobilegoose-1.1.json",
-   "sha256": "ae3e571f715591630a2229dd71dc79ba79e7714371fdda65e353fe8efbe7f805",
-   "icon": "icons/com.houdini27.mobilegoose.png"
-  },
-  {
-   "id": "com.houdini27.nobadges",
-   "name": "NoBadges",
-   "version": "1.0",
-   "author": "Houdini27",
-   "description": "Hides the red notification badges on Home Screen and Dock app icons.",
+   "description": "Enables a five-icon dock layout where the current SpringBoard layout class supports it, with optional compact spacing.",
    "section": "Home Screen",
-   "file": "packages/com.houdini27.nobadges-1.0.json",
-   "sha256": "c05d03bcfb3634a445d0a7dac227011916582d2c37bb7aee724c8dc6800af9cd",
-   "icon": "icons/com.houdini27.nobadges.png"
-  },
-  {
-   "id": "com.houdini27.nonewdots",
-   "name": "NoNewAppDots",
-   "version": "1.0",
-   "author": "Houdini27",
-   "description": "Hides the blue \"newly installed\" and \"recently updated\" dots next to Home Screen app names.",
-   "section": "Home Screen",
-   "file": "packages/com.houdini27.nonewdots-1.0.json",
-   "sha256": "3ed7d19f3c4aac1286d78cf1f3fcc03fe8a65ce054cf7689e032ddf7ff28c209",
-   "icon": "icons/com.houdini27.nonewdots.png"
+   "file": "packages/com.houdini27.dock5-1.0.json",
+   "sha256": "aadad458bdf3080670c3e9dc86f61ddebb4b6fff0fa029e505a606302665f53e"
   },
   {
    "id": "com.houdini27.dockcustomizer",
@@ -99,19 +75,19 @@
    "description": "Adjusts the Home Screen dock background opacity and corner radius.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.dockcustomizer-1.0.json",
-   "sha256": "b8add59ee8d830169cfaaada9d8d729e4a072b1e2f2317aaedf3728c3ec56c27",
+   "sha256": "2582541285c2b686e57ccddbfd1a857189f12e95a09d5f6ed36eb6972ce7f2c9",
    "icon": "icons/com.houdini27.dockcustomizer.png"
   },
   {
-   "id": "com.houdini27.statusbarcustomizer",
-   "name": "StatusBarCustomizer",
+   "id": "com.houdini27.floatingclock",
+   "name": "FloatingClock",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Hides selected Home Screen status-bar items.",
+   "description": "A floating clock overlay on SpringBoard with size, position, seconds and 24-hour options.",
    "section": "Status",
-   "file": "packages/com.houdini27.statusbarcustomizer-1.0.json",
-   "sha256": "a38785dcd019fc171813a3861cdd21f922359a25b348d05fb069b53e101c18ba",
-   "icon": "icons/com.houdini27.statusbarcustomizer.png"
+   "file": "packages/com.houdini27.floatingclock-1.0.json",
+   "sha256": "6007d09714b5bc146af03fb714c894afe5b2056cdd5c96a2f379602ab549eae5",
+   "icon": "icons/com.houdini27.floatingclock.png"
   },
   {
    "id": "com.houdini27.foldercustomizer",
@@ -121,7 +97,7 @@
    "description": "Adjusts Home Screen folder opacity and corner radius.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.foldercustomizer-1.0.json",
-   "sha256": "b423c92e81a2f711550e6afdfe10d7b7ee14cf36bc92f678e70fc63cb77bc002",
+   "sha256": "48065b63cfd47833cd0f16f855d21882e46597773127953c59cabf30f5b8b483",
    "icon": "icons/com.houdini27.foldercustomizer.png"
   },
   {
@@ -132,8 +108,92 @@
    "description": "Changes the corner shape of Home Screen app and folder artwork.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.iconshapes-1.0.json",
-   "sha256": "90731b8ac4a6173acab8987fd1ba4ad1c7def8eba38b3790b07e54b03aa1d112",
+   "sha256": "373486189df82d3596eaf46dcdcf4a8593887bff59ebd8ceee33951553fa6234",
    "icon": "icons/com.houdini27.iconshapes.png"
+  },
+  {
+   "id": "com.houdini27.iconify",
+   "name": "Iconify",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customizes Home Screen icon corner radius and scale while preserving the original artwork.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.iconify-1.0.json",
+   "sha256": "c0b82856b28c4ed4540a04ff130042a91c392b9c62d380bd75af097927a96767"
+  },
+  {
+   "id": "com.houdini27.mobilegoose",
+   "name": "MobileGoose",
+   "version": "1.1",
+   "author": "Houdini27 / pixelomer",
+   "description": "A walking goose with HONK bubbles over SpringBoard — touch and drag the goose anywhere.",
+   "section": "Fun",
+   "file": "packages/com.houdini27.mobilegoose-1.1.json",
+   "sha256": "f65545d8fd3472fb7e6a83988768678f05707d5e6cdfacd9867baa50bdadf978",
+   "icon": "icons/com.houdini27.mobilegoose.png"
+  },
+  {
+   "id": "com.houdini27.nobadges",
+   "name": "NoBadges",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides the red notification badges on Home Screen and Dock app icons.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.nobadges-1.0.json",
+   "sha256": "0b30add744bba2c7dca45cf0c0d993c8c4c69686ce23f8563c16a62197e2daad",
+   "icon": "icons/com.houdini27.nobadges.png"
+  },
+  {
+   "id": "com.houdini27.nonewdots",
+   "name": "NoNewAppDots",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides the blue \"newly installed\" and \"recently updated\" dots next to Home Screen app names.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.nonewdots-1.0.json",
+   "sha256": "0ed0873b5d0f628b81b85923be6f90345b7e4c23575bd65c67ec88e318fbaa41",
+   "icon": "icons/com.houdini27.nonewdots.png"
+  },
+  {
+   "id": "com.houdini27.notifyx",
+   "name": "NotifyX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjusts notification banner corner radius and translucency for recognized banner views.",
+   "section": "Notifications",
+   "file": "packages/com.houdini27.notifyx-1.0.json",
+   "sha256": "ef87f3514cfa0ae85c332c8f6920b51b98511e6fc735fdc2d8b9beb888ed1e3e"
+  },
+  {
+   "id": "com.houdini27.springmotion",
+   "name": "SpringMotion",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjusts Home Screen icon and folder animation speed on supported SpringBoard layer views.",
+   "section": "Animations",
+   "file": "packages/com.houdini27.springmotion-1.0.json",
+   "sha256": "ebf1dca2a0b2411a14ae8022d81f7621022cf42a688edb3fccd51cd6cc42646f"
+  },
+  {
+   "id": "com.houdini27.statusbarcustomizer",
+   "name": "StatusBarCustomizer",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides selected Home Screen status-bar items.",
+   "section": "Status",
+   "file": "packages/com.houdini27.statusbarcustomizer-1.0.json",
+   "sha256": "dc873a7fc012ab5d0477270d045329666d8b9628a4a13e16aab6b505f71af782",
+   "icon": "icons/com.houdini27.statusbarcustomizer.png"
+  },
+  {
+   "id": "com.houdini27.switcherplus",
+   "name": "SwitcherPlus",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customizes app-switcher card corner radius and opacity when compatible card views are present.",
+   "section": "Multitasking",
+   "file": "packages/com.houdini27.switcherplus-1.0.json",
+   "sha256": "970b1373abb3e3dea23dc3e473ecb31c781f1020d8e0f1d6e4b34d20cc6fcf9d"
   }
  ],
  "icon": "icon.png"

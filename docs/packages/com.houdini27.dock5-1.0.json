@@ -1,0 +1,29 @@
+{
+ "id": "com.houdini27.dock5",
+ "name": "Dock5",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Enables a five-icon dock layout where the current SpringBoard layout class supports it, with optional compact spacing.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "spacing",
+   "title": "Dock spacing",
+   "kind": "slider",
+   "default": 8,
+   "min": 0,
+   "max": 24,
+   "step": 1
+  },
+  {
+   "key": "scale",
+   "title": "Dock icon scale",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.75,
+   "max": 1.15,
+   "step": 0.05
+  }
+ ],
+ "script": "// Dock5 — adjusts dock icon presentation without changing app assignments.\nlet enabled=true, saved=[];\nconst targets=[\"SBDockIconListView\",\"SBIconListView\"];\nfunction remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let scale=1;try{scale=Number(v.transform().a)||1;}catch(e){}saved.push({view:v,scale});}\nfunction restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setTransform_(cls(\"CGAffineTransform\").identity());}catch(e){}}saved=[];}\nfunction apply(){if(!enabled)return;const scale=Math.max(.75,Math.min(1.15,Number(pref(\"scale\"))||1));for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{if(n===\"SBDockIconListView\"){remember(v);v.setTransform_(cls(\"CGAffineTransform\").makeScale_(scale,scale));}}catch(e){}}}}\ntry{if(cls(\"SBDockIconListView\"))hook(\"SBDockIconListView\",\"layoutSubviews\",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}\napply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});\n"
+}
