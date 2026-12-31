@@ -4,7 +4,7 @@
   "version": "1.0",
   "author": "Houdini27",
   "section": "Lock Screen",
-  "description": "Adjust Lock Screen depth-effect layer visibility and wallpaper presentation where exposed.",
+  "description": "Experimental Lock Screen wallpaper view styling; class availability varies by iOS 27 build.",
   "prefs": [
     {
       "key": "foreground",
