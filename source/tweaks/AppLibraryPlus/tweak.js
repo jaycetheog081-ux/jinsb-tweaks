@@ -1,9 +1,8 @@
-// AppLibraryPlus — guarded UIKit/SpringBoard styling hooks for iOS 27.
-let enabled=true;const saved=[];const targets=["SBAppLibraryView","SBAppLibrarySearchView"];
-function remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let alpha=1,radius=0,scale=1;try{alpha=Number(v.alpha());}catch(e){}try{radius=Number(v.layer().cornerRadius());}catch(e){}try{scale=Number(v.transform().a());}catch(e){}saved.push({view:v,alpha,radius,scale});}
-function restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.alpha);x.view.layer().setCornerRadius_(x.radius);x.view.setTransform_(CGAffineTransformMakeScale(x.scale,x.scale));}catch(e){}}saved.length=0;}
-function apply(){if(!enabled)return;for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);const l=v.layer();
-v.setAlpha_(Math.max(.2,Math.min(1,Number(pref("opacity"))||.9)));
-}catch(e){}}}}
-for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}
-try{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}
+// AppLibraryPlus — target real App Library view classes.
+let enabled=true,saved=[];
+const search="SBHSearchBar",folder="SBHLibraryPodFolderView";
+function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let h=false,a=1;try{h=!!v.isHidden()}catch(e){}try{a=Number(v.alpha())}catch(e){}saved.push({v,h,a});}
+function restore(){for(const x of saved){try{x.v.setHidden_(x.h);x.v.setAlpha_(x.a)}catch(e){}}saved=[];}
+function apply(){if(!enabled)return;let bars=[];try{bars=views(search)||[]}catch(e){}for(const v of bars){try{remember(v);v.setHidden_(!!pref("hideSearch"))}catch(e){}}let pods=[];try{pods=views(folder)||[]}catch(e){}for(const v of pods){try{remember(v);v.setAlpha_(Math.max(.2,Math.min(1,Number(pref("opacity"))||.9)))}catch(e){}}}
+for(const n of [search,folder]){try{if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}
+apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
