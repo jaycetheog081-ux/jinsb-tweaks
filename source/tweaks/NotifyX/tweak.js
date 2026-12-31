@@ -5,4 +5,4 @@ function remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let a=1,r
 function restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.a);x.view.layer().setCornerRadius_(x.r);x.view.layer().setMasksToBounds_(x.m);}catch(e){}}saved=[];}
 function apply(){if(!enabled)return;const a=Math.max(.55,Math.min(1,Number(pref("opacity"))||.96)),r=Math.max(0,Math.min(44,Number(pref("radius"))||20));for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){try{remember(list[i]);list[i].setAlpha_(a);list[i].layer().setCornerRadius_(r);list[i].layer().setMasksToBounds_(true);}catch(e){}}}}
 for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}
-apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});
+apply();onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});
