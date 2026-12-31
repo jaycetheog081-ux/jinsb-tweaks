@@ -1,0 +1,28 @@
+{
+  "id": "com.houdini27.iconify",
+  "name": "Iconify",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Customizes Home Screen icon corner radius and scale while preserving the original artwork.",
+  "prefs": [
+    {
+      "key": "radius",
+      "title": "Icon corner radius",
+      "kind": "slider",
+      "default": 22,
+      "min": 0,
+      "max": 48,
+      "step": 1
+    },
+    {
+      "key": "scale",
+      "title": "Icon scale",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.8,
+      "max": 1.1,
+      "step": 0.05
+    }
+  ]
+}
