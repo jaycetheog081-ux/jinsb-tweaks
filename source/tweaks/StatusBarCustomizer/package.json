@@ -1,0 +1,15 @@
+{
+  "id": "com.houdini27.statusbarcustomizer",
+  "name": "StatusBarCustomizer",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Status",
+  "description": "Hides selected Home Screen status-bar items.",
+  "prefs": [
+    { "key": "battery", "title": "Hide battery", "kind": "switch", "default": false },
+    { "key": "carrier", "title": "Hide carrier", "kind": "switch", "default": false },
+    { "key": "wifi", "title": "Hide Wi-Fi", "kind": "switch", "default": false },
+    { "key": "signal", "title": "Hide cellular signal", "kind": "switch", "default": false },
+    { "key": "time", "title": "Hide time", "kind": "switch", "default": false }
+  ]
+}

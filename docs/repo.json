@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Extra jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots and CleanLabels.",
+ "description": "Extra jinsb tweaks: MobileGoose, FloatingClock, BatteryPill, CCSquircle, AboutCustomizer, NoBadges, NoNewAppDots, CleanLabels, DockCustomizer, StatusBarCustomizer, FolderCustomizer and IconShapes.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -11,7 +11,7 @@
    "section": "Settings",
    "app": "com.apple.Preferences",
    "file": "packages/com.houdini27.aboutcustomizer-1.2.json",
-   "sha256": "e04a9cb8b70ea2ad5b9d6c3e1c6bbaf46a246d3d78307b376cc32e4f7bde6ca4",
+   "sha256": "4b7e69f709ba18d8ef5a7d92fe923667b17fff208e3a6449110137434e52ce96",
    "icon": "icons/com.houdini27.aboutcustomizer.png"
   },
   {
@@ -22,7 +22,7 @@
    "description": "A floating battery percentage pill with a charging bolt, over SpringBoard.",
    "section": "Status",
    "file": "packages/com.houdini27.batterypill-1.0.json",
-   "sha256": "0d8bcbf568bdc11c694b8fb9431da57ecef78f8b59c9403633fbcb6379e850c4",
+   "sha256": "c5b1901959fac2e1f50b51de81cb353ab243d55af1331e072096c943d4dc70ee",
    "icon": "icons/com.houdini27.batterypill.png"
   },
   {
@@ -33,7 +33,7 @@
    "description": "Makes Control Center modules more squarish while keeping rounded corners, closer to the iOS 18 look.",
    "section": "Control Center",
    "file": "packages/com.houdini27.ccsquircle-1.0.json",
-   "sha256": "5572dc280f7a68214218d7ce5139ee57128516495cdd1a41857f403e1a87e148",
+   "sha256": "c1faadb0c3f24b660a0ee6667cfcc28b9ec2930c310bfc85aab2aa5b45ad616b",
    "icon": "icons/com.houdini27.ccsquircle.png"
   },
   {
@@ -44,7 +44,7 @@
    "description": "Hides app-name labels under Home Screen and Dock icons while keeping icons and badges.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.cleanlabels-1.0.json",
-   "sha256": "e0fec5d13a118f55c15c1314079770a0aeed0a2a721eb4479042080607ca17fd",
+   "sha256": "050b4d3d54516df8a744a269a06f0dfb9b1050f034dadeae1d10768d3b50d1bb",
    "icon": "icons/com.houdini27.cleanlabels.png"
   },
   {
@@ -55,7 +55,7 @@
    "description": "A floating clock overlay on SpringBoard with size, position, seconds and 24-hour options.",
    "section": "Status",
    "file": "packages/com.houdini27.floatingclock-1.0.json",
-   "sha256": "6007d09714b5bc146af03fb714c894afe5b2056cdd5c96a2f379602ab549eae5",
+   "sha256": "d3f18e1aeec1bd3d2b8731207a5b63fa70340ffe4cab6c12899ad9b3b637911f",
    "icon": "icons/com.houdini27.floatingclock.png"
   },
   {
@@ -66,7 +66,7 @@
    "description": "A walking goose with HONK bubbles over SpringBoard — touch and drag the goose anywhere.",
    "section": "Fun",
    "file": "packages/com.houdini27.mobilegoose-1.1.json",
-   "sha256": "f65545d8fd3472fb7e6a83988768678f05707d5e6cdfacd9867baa50bdadf978",
+   "sha256": "ae3e571f715591630a2229dd71dc79ba79e7714371fdda65e353fe8efbe7f805",
    "icon": "icons/com.houdini27.mobilegoose.png"
   },
   {
@@ -77,7 +77,7 @@
    "description": "Hides the red notification badges on Home Screen and Dock app icons.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.nobadges-1.0.json",
-   "sha256": "0b30add744bba2c7dca45cf0c0d993c8c4c69686ce23f8563c16a62197e2daad",
+   "sha256": "c05d03bcfb3634a445d0a7dac227011916582d2c37bb7aee724c8dc6800af9cd",
    "icon": "icons/com.houdini27.nobadges.png"
   },
   {
@@ -88,8 +88,52 @@
    "description": "Hides the blue \"newly installed\" and \"recently updated\" dots next to Home Screen app names.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.nonewdots-1.0.json",
-   "sha256": "0ed0873b5d0f628b81b85923be6f90345b7e4c23575bd65c67ec88e318fbaa41",
+   "sha256": "3ed7d19f3c4aac1286d78cf1f3fcc03fe8a65ce054cf7689e032ddf7ff28c209",
    "icon": "icons/com.houdini27.nonewdots.png"
+  },
+  {
+   "id": "com.houdini27.dockcustomizer",
+   "name": "DockCustomizer",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjusts the Home Screen dock background opacity and corner radius.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.dockcustomizer-1.0.json",
+   "sha256": "b8add59ee8d830169cfaaada9d8d729e4a072b1e2f2317aaedf3728c3ec56c27",
+   "icon": "icons/com.houdini27.dockcustomizer.png"
+  },
+  {
+   "id": "com.houdini27.statusbarcustomizer",
+   "name": "StatusBarCustomizer",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides selected Home Screen status-bar items.",
+   "section": "Status",
+   "file": "packages/com.houdini27.statusbarcustomizer-1.0.json",
+   "sha256": "a38785dcd019fc171813a3861cdd21f922359a25b348d05fb069b53e101c18ba",
+   "icon": "icons/com.houdini27.statusbarcustomizer.png"
+  },
+  {
+   "id": "com.houdini27.foldercustomizer",
+   "name": "FolderCustomizer",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjusts Home Screen folder opacity and corner radius.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.foldercustomizer-1.0.json",
+   "sha256": "b423c92e81a2f711550e6afdfe10d7b7ee14cf36bc92f678e70fc63cb77bc002",
+   "icon": "icons/com.houdini27.foldercustomizer.png"
+  },
+  {
+   "id": "com.houdini27.iconshapes",
+   "name": "IconShapes",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Changes the corner shape of Home Screen app and folder artwork.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.iconshapes-1.0.json",
+   "sha256": "90731b8ac4a6173acab8987fd1ba4ad1c7def8eba38b3790b07e54b03aa1d112",
+   "icon": "icons/com.houdini27.iconshapes.png"
   }
  ],
  "icon": "icon.png"

@@ -1,0 +1,12 @@
+{
+  "id": "com.houdini27.iconshapes",
+  "name": "IconShapes",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Changes the corner shape of Home Screen app and folder artwork.",
+  "prefs": [
+    { "key": "shape", "title": "Icon shape", "kind": "choice", "options": ["Squircle", "Circle", "Rounded", "Square"], "default": "Squircle" },
+    { "key": "radius", "title": "Rounded corner radius", "kind": "slider", "default": 22, "min": 0, "max": 48, "step": 1 }
+  ]
+}

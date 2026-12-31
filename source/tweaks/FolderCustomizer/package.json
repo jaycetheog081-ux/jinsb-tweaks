@@ -1,0 +1,12 @@
+{
+  "id": "com.houdini27.foldercustomizer",
+  "name": "FolderCustomizer",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Adjusts Home Screen folder opacity and corner radius.",
+  "prefs": [
+    { "key": "opacity", "title": "Folder opacity", "kind": "slider", "default": 0.92, "min": 0.25, "max": 1, "step": 0.05 },
+    { "key": "radius", "title": "Folder corner radius", "kind": "slider", "default": 24, "min": 0, "max": 60, "step": 1 }
+  ]
+}

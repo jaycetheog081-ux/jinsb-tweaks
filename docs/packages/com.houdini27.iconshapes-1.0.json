@@ -1,0 +1,13 @@
+{
+ "id": "com.houdini27.iconshapes",
+ "name": "IconShapes",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Changes the corner shape of Home Screen app and folder artwork.",
+ "section": "Home Screen",
+ "prefs": [
+  { "key": "shape", "title": "Icon shape", "kind": "choice", "options": ["Squircle", "Circle", "Rounded", "Square"], "default": "Squircle" },
+  { "key": "radius", "title": "Rounded corner radius", "kind": "slider", "default": 22, "min": 0, "max": 48, "step": 1 }
+ ],
+ "script": "// IconShapes - apply a selectable mask shape to app and folder artwork views.\nlet on = true;\nlet saved = [];\nconst imageClasses = [\"SBIconImageView\", \"SBFolderIconImageView\"];\n\nfunction remember(view) {\n  for (let i = 0; i < saved.length; i++) {\n    if (saved[i].view.isEqual_(view)) return;\n  }\n  let radius = 0;\n  let masks = false;\n  try { radius = Number(view.layer().cornerRadius()); } catch (e) {}\n  try { masks = !!view.layer().masksToBounds(); } catch (e) {}\n  saved.push({ view: view, radius: radius, masks: masks });\n}\n\nfunction restore() {\n  for (let i = saved.length - 1; i >= 0; i--) {\n    const item = saved[i];\n    try { item.view.layer().setCornerRadius_(item.radius); } catch (e) {}\n    try { item.view.layer().setMasksToBounds_(item.masks); } catch (e) {}\n  }\n  saved = [];\n}\n\nfunction dimension(view) {\n  try {\n    const b = view.bounds();\n    return Math.min(Number(b[2]) || 0, Number(b[3]) || 0);\n  } catch (e) {\n    return 0;\n  }\n}\n\nfunction targetRadius(view) {\n  const size = dimension(view);\n  const shape = String(pref(\"shape\") || \"Squircle\");\n  if (shape === \"Circle\") return size / 2;\n  if (shape === \"Square\") return 0;\n  if (shape === \"Rounded\") return Math.max(0, Math.min(size / 2, Number(pref(\"radius\")) || 22));\n  return size * 0.32;\n}\n\nfunction apply() {\n  if (!on) return;\n  for (const name of imageClasses) {\n    let list;\n    try { list = views(name); } catch (e) { continue; }\n    if (!list) continue;\n    for (let i = 0; i < list.length; i++) {\n      try {\n        remember(list[i]);\n        list[i].layer().setCornerRadius_(targetRadius(list[i]));\n        list[i].layer().setMasksToBounds_(true);\n      } catch (e) {}\n    }\n  }\n}\n\nfor (const name of imageClasses) {\n  try {\n    if (!cls(name)) continue;\n    hook(name, \"layoutSubviews\", (self, orig) => {\n      const result = orig();\n      after(0.02, apply);\n      return result;\n    });\n  } catch (e) {}\n}\n\napply();\nevery(1.5, apply);\nonPrefs(() => { restore(); apply(); });\nonSwitch(state => {\n  on = state;\n  if (on) apply(); else restore();\n});\n"
+}

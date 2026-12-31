@@ -33,6 +33,10 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 | **NoBadges** | Hides the red notification badges on Home Screen and Dock icons. | — |
 | **NoNewAppDots** | Hides the blue newly-installed / recently-updated dots beside app names and clears existing ones. | — |
 | **CleanLabels** | Hides app-name labels under Home Screen and Dock icons while keeping icons and badges. | — |
+| **DockCustomizer** | Adjusts dock background opacity and corner radius. | Opacity, radius |
+| **StatusBarCustomizer** | Hides selected status-bar items on the Home Screen. | Battery, carrier, Wi-Fi, signal, time |
+| **FolderCustomizer** | Adjusts folder surface opacity and corner radius. | Opacity, radius |
+| **IconShapes** | Changes app and folder artwork to squircle, circle, rounded, or square shapes. | Shape, radius |
 | **BatteryPill** | A rounded floating battery percentage pill with a charging bolt. | Text size, Top/Bottom, charging bolt |
 | **CCSquircle** | Makes Control Center modules more squarish while keeping rounded corners (iOS 18-style). | Maximum corner radius |
 | **AboutCustomizer** | App-ject tweak for the Settings app: dark rounded-card About screen with a purple accent and a tap-to-hide Serial Number row for screenshots. | Card style, hide Serial on tap, corner radius, accent |

@@ -1,0 +1,16 @@
+{
+ "id": "com.houdini27.statusbarcustomizer",
+ "name": "StatusBarCustomizer",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Hides selected Home Screen status-bar items.",
+ "section": "Status",
+ "prefs": [
+  { "key": "battery", "title": "Hide battery", "kind": "switch", "default": false },
+  { "key": "carrier", "title": "Hide carrier", "kind": "switch", "default": false },
+  { "key": "wifi", "title": "Hide Wi-Fi", "kind": "switch", "default": false },
+  { "key": "signal", "title": "Hide cellular signal", "kind": "switch", "default": false },
+  { "key": "time", "title": "Hide time", "kind": "switch", "default": false }
+ ],
+ "script": "// StatusBarCustomizer - hide selected status-bar item views in SpringBoard.\nlet on = true;\nconst targets = {\n  battery: [\"UIStatusBarBatteryItemView\", \"UIStatusBarBatteryPercentItemView\"],\n  carrier: [\"UIStatusBarCellularOperatorNameItemView\", \"UIStatusBarServiceItemView\"],\n  wifi: [\"UIStatusBarWifiItemView\", \"UIStatusBarWiFiItemView\"],\n  signal: [\"UIStatusBarSignalStrengthItemView\", \"UIStatusBarCellularSignalStrengthItemView\"],\n  time: [\"UIStatusBarTimeItemView\"]\n};\n\nfunction hidden(key) {\n  return !!pref(key);\n}\n\nfunction apply() {\n  for (const key of Object.keys(targets)) {\n    const hide = on && hidden(key);\n    for (const name of targets[key]) {\n      let list;\n      try { list = views(name); } catch (e) { continue; }\n      if (!list) continue;\n      for (let i = 0; i < list.length; i++) {\n        try {\n          whenGone(list[i], \"setHidden:\", 0);\n          list[i].setHidden_(hide);\n        } catch (e) {}\n      }\n    }\n  }\n}\n\napply();\nevery(1.5, apply);\nonPrefs(apply);\nonSwitch(state => { on = state; apply(); });\n"
+}
