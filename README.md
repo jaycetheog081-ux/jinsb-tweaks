@@ -12,71 +12,44 @@ https://jaycetheog081-ux.github.io/jinsb-tweaks/
 
 Refresh the source after each update.
 
-## Important: where tweaks run
+## Where tweaks run
 
-- **SpringBoard tweaks**: install them, then enable them in the **Tweaks** tab.
-- **App-specific tweaks**: open the **Apps** tab, select the target app, and tap **Inject**. These do not run in SpringBoard.
+- **SpringBoard tweaks**: enable them in the **Tweaks** tab.
+- **App-specific tweaks**: use the **Apps** tab and inject into the target app.
 
 App-specific packages:
-- **AboutCustomizer** — `com.apple.Preferences`
-- **SettingsPlus** — `com.apple.Preferences`
-- **SettingsX** — `com.apple.Preferences`
-- **SafariPlus** — `com.apple.mobilesafari`
+- AboutCustomizer, SettingsPlus and SettingsX — `com.apple.Preferences`
+- SafariPlus — `com.apple.mobilesafari`
 
-## Tweaks
+## Stability notice
 
-| Tweak | Function |
-|---|---|
-| MobileGoose | Draggable goose overlay with optional HONK bubbles. |
-| FloatingClock | Floating clock pill with position, size, seconds and 24-hour settings. |
-| NoBadges | Hides Home Screen and Dock notification badges. |
-| NoNewAppDots | Hides newly-installed / updated app dots. |
-| CleanLabels | Hides Home Screen and Dock icon labels. |
-| DockCustomizer | Dock background opacity and corner radius. |
-| DockGlass | Dock background opacity and corner radius, using the dock background view. |
-| iOS 6 Dock | iOS 6-inspired glass dock panel styling. |
-| Dock5 | Scales the dock icon list. |
-| StatusBarCustomizer | Hides selected status-bar items. |
-| StatusPlus | Hides selected status-bar items. |
-| StatusKit | Hides carrier, time and battery status items. |
-| BatteryPill | Floating battery percentage pill. |
-| BatteryLab | Shows or hides the status-bar battery percentage. |
-| FolderCustomizer | Folder surface opacity and corner radius. |
-| FolderFlow | Folder surface opacity, radius and icon scale. |
-| Bolders Reborn | Folder grid density, icon sizing and title positioning. |
-| ClassicFolders 2 | iOS 6-inspired folder surface and compact styling. |
-| IconShapes | Icon artwork shape and radius. |
-| Iconify | Icon artwork radius and scale. |
-| GhostIcons | Icon label visibility, artwork opacity and shadow. |
-| GridMaster | Home Screen icon-list scale. |
-| CCSquircle | Control Center module corner styling. |
-| CCEnhancer | Control Center module opacity and radius. |
-| ControlX | Control Center module opacity and radius. |
-| SwitcherPlus | App-switcher card opacity and radius. |
-| MultiTaskX | App-switcher card opacity, radius and scale. |
-| NotifyX | Notification banner opacity and radius. |
-| NotiCenter | Notification card opacity and radius. |
-| LockScreenX | Lock Screen clock/date visibility and scale. |
-| DepthX | Experimental Lock Screen wallpaper view styling. |
-| SpringMotion | Home Screen icon-layer animation speed. |
-| MotionLab | Experimental global UIView animation duration scaling. |
-| LaunchFX | Home Screen launch animation duration scaling. |
-| VolumeX | Volume HUD scale and opacity. |
-| Ersatz | Configurable text replacement in UIKit labels and text inputs. |
-| AppLibraryPlus | App Library search visibility and category-folder opacity. |
-| KeyFlow | Experimental keyboard key appearance controls; keyboard views may not be visible to SpringBoard injection. |
-| SafariPlus | Safari toolbar visibility and compact scaling (inject into Safari). |
-| SettingsPlus | Hides selected Settings rows by title (inject into Settings). |
-| SettingsX | Settings cell radius and separator visibility (inject into Settings). |
-| AboutCustomizer | Settings About screen appearance (inject into Settings). |
+This source is experimental on iOS 27. Private SpringBoard class names and selectors can change between builds. A tweak appearing in the source does not mean its target class exists on every device.
 
-**Parked / not functional yet:** AppKiller and ChargeFX are intentionally inactive. AppKiller needs a verified iOS 27 app-dismissal API; ChargeFX needs a verified charging-overlay selector. They are kept safe rather than pretending to perform those actions.
+The stability pass removed repeated background polling from the folder, dock, icon, lock-screen, volume and related view tweaks. Those tweaks now apply when their target views lay out or when preferences change.
 
-## Compatibility notes
+**Temporarily disabled for safety:**
+- **MobileGoose** — removed its custom overlay window and global `UIWindow sendEvent:` hook, which could intercept unrelated touches.
+- **LaunchFX** and **MotionLab** — removed their global `+UIView animateWithDuration:animations:` hooks because they alter unrelated animations and conflict with each other.
+- **AppKiller** and **ChargeFX** — remain parked until their iOS 27 APIs are verified.
 
-This source uses jinsb's documented JavaScript API: `cls`, `views`, `hook`, `pref`, `onPrefs`, `onSwitch`, `after`, `every`, and `whenGone`. It does not expose UIKit globals such as `UIView` or `CGAffineTransformMakeScale`; transforms are passed as six-number arrays.
+## Known overlaps
 
-Private class names vary between iOS builds. Bolders Reborn, ClassicFolders 2 and iOS 6 Dock are JavaScript adaptations, not binary ports. The ClassicFolders 2 adaptation styles the existing folder presentation; it does not replace SpringBoard's folder controller with the original split-screen implementation. The iOS 6 Dock adaptation recreates the glass-panel appearance rather than the original artwork/reflection assets. Some packages are still experimental and need testing on the target device. Test one tweak at a time and disable any tweak that causes a respring or crash.
+- Do not enable **Solo** and **iOS 6 Dock** together; both style the dock background.
+- Do not enable **DockGlass** with **Solo** or **iOS 6 Dock**.
+- **Bolders Reborn**, **ClassicFolders 2** and **FolderFlow** all modify folder views. Test only one at a time.
+- **Dock5** and **Solo** both affect dock presentation; use one at a time.
+
+## Solo port scope
+
+The original Solo is a full Home Screen redesign with a vertical dock, carousel, widgets, clock, media and shortcut pages. Its original implementation is not part of this JavaScript source. This source includes a conservative Solo-inspired dock styling port only; it does not claim to reproduce the carousel, widgets, vertical dock controller or original unlock/page animations. [Official Solo feature listing](https://havoc.app/package/solo).
+
+## Other compatibility notes
+
+This source uses jinsb's documented JavaScript API: `cls`, `views`, `hook`, `pref`, `onPrefs`, `onSwitch`, `after`, `every` and `whenGone`. UIKit globals such as `UIView` and `CGAffineTransformMakeScale` are not exposed; transforms are six-number arrays.
+
+Bolders Reborn, ClassicFolders 2 and iOS 6 Dock are JavaScript adaptations, not binary ports. ClassicFolders 2 styles the existing folder presentation; it does not replace SpringBoard's folder controller with the original split-screen implementation. iOS 6 Dock recreates the glass-panel appearance rather than original reflection artwork.
+
+Test one tweak at a time. If SpringBoard starts respringing or behaving incorrectly, disable the most recently enabled tweak first.
 
 ## Build
 
