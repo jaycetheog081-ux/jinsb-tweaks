@@ -125,7 +125,7 @@
    "description": "Enables a five-icon dock layout where the current SpringBoard layout class supports it, with optional compact spacing.",
    "section": "Home Screen",
    "file": "packages/com.houdini27.dock5-1.0.json",
-   "sha256": "4429ff96d546adc1a652030c2ac74cbcc503b25dcfc8208a5f336ca72a865577"
+   "sha256": "ee3a39b6170ae5ae24cc6a2130058a1418dedd60eed46e1341605b1531bcc045"
   },
   {
    "id": "com.houdini27.dockcustomizer",
