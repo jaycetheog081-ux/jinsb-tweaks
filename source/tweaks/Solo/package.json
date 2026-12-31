@@ -1,0 +1,43 @@
+{
+  "id": "com.houdini27.solo",
+  "name": "Solo",
+  "version": "0.1",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "A conservative Solo-inspired Home Screen dock and status styling port. Experimental layout features are intentionally excluded until verified.",
+  "prefs": [
+    {
+      "key": "dockScale",
+      "title": "Dock icon scale",
+      "kind": "slider",
+      "default": 1,
+      "min": 0.8,
+      "max": 1.15,
+      "step": 0.05
+    },
+    {
+      "key": "dockOpacity",
+      "title": "Dock background opacity",
+      "kind": "slider",
+      "default": 0.45,
+      "min": 0,
+      "max": 1,
+      "step": 0.05
+    },
+    {
+      "key": "dockRadius",
+      "title": "Dock corner radius",
+      "kind": "slider",
+      "default": 24,
+      "min": 0,
+      "max": 50,
+      "step": 1
+    },
+    {
+      "key": "hideDockBackground",
+      "title": "Hide dock background",
+      "kind": "switch",
+      "default": false
+    }
+  ]
+}
