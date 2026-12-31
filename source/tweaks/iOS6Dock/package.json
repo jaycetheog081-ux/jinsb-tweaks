@@ -1,0 +1,13 @@
+{
+  "id": "com.houdini27.ios6dock",
+  "name": "iOS 6 Dock",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Restyles the modern Home Screen dock with a classic iOS 6-inspired glass panel.",
+  "prefs": [
+    { "key": "opacity", "title": "Dock glass opacity", "kind": "slider", "default": 0.82, "min": 0.2, "max": 1, "step": 0.05 },
+    { "key": "radius", "title": "Dock corner radius", "kind": "slider", "default": 8, "min": 0, "max": 30, "step": 1 },
+    { "key": "hideModernBlur", "title": "Hide modern blur layer", "kind": "switch", "default": false }
+  ]
+}
