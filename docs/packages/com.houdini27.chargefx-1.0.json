@@ -3,7 +3,7 @@
  "name": "ChargeFX",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Customizes recognized charging overlay presentation and charging sound behavior.",
+ "description": "Disabled placeholder: charging overlay selectors are not verified on iOS 27. No charging UI is modified.",
  "section": "Charging",
  "prefs": [
   {
