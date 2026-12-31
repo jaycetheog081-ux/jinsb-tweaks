@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "iOS 27 jinsb tweak source. SpringBoard tweaks and app-specific tweaks for Settings and Safari. Some packages remain experimental; AppKiller and ChargeFX are parked pending verified APIs.",
+ "description": "Experimental iOS 27 jinsb source. Stability pass removes unsafe global hooks and repeated view polling. MobileGoose, LaunchFX, MotionLab, AppKiller and ChargeFX are parked.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -73,7 +73,7 @@
    "description": "Adjust opacity and corner radius on recognized Control Center module views.",
    "section": "Control Center",
    "file": "packages/com.houdini27.ccenhancer-1.0.json",
-   "sha256": "9701f8c30b91ab87b8f4bcbdbbb482c5c4c01f9300821ea2e5af86d23b8e4183"
+   "sha256": "16e3f9a339c7c244117479eb9a96c4efdd190e33f1aa926846dadda0054983bd"
   },
   {
    "id": "com.houdini27.ccsquircle",
@@ -373,7 +373,7 @@
    "section": "Safari",
    "app": "com.apple.mobilesafari",
    "file": "packages/com.houdini27.safariplus-1.0.json",
-   "sha256": "f057c92a46ba6b4eb7c966276207b1bdc8b45d1656e39a146aad4d985aaafd36"
+   "sha256": "fd0fb35fd1f88558610c619ac9b4ff323a1676fee2f9cd81cd7103fa1c8c477a"
   },
   {
    "id": "com.houdini27.settingsplus",
