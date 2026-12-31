@@ -50,6 +50,5 @@ for(const n of [listClass,titleClass]){
   try { if(cls(n))hook(n,"layoutSubviews",(s,o)=>{const r=o();after(.04,apply);return r;}); } catch(e){}
 }
 apply();
-every(2,apply);
 onPrefs(apply);
 onSwitch(s=>{enabled=s;if(s)apply();else restore();});
