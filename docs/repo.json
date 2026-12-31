@@ -15,6 +15,16 @@
    "icon": "icons/com.houdini27.aboutcustomizer.png"
   },
   {
+   "id": "com.houdini27.appkiller",
+   "name": "AppKiller",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adds a conservative close-all gesture action to the app switcher when its host view is recognized.",
+   "section": "App Switcher",
+   "file": "packages/com.houdini27.appkiller-1.0.json",
+   "sha256": "38cd0b02b7ac60aff54655b4c0d3cfa21bdb68ebce5aec171d865c53bc738b42"
+  },
+  {
    "id": "com.houdini27.batterypill",
    "name": "BatteryPill",
    "version": "1.0",
@@ -45,6 +55,16 @@
    "file": "packages/com.houdini27.ccsquircle-1.0.json",
    "sha256": "5572dc280f7a68214218d7ce5139ee57128516495cdd1a41857f403e1a87e148",
    "icon": "icons/com.houdini27.ccsquircle.png"
+  },
+  {
+   "id": "com.houdini27.chargefx",
+   "name": "ChargeFX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customizes recognized charging overlay presentation and charging sound behavior.",
+   "section": "Charging",
+   "file": "packages/com.houdini27.chargefx-1.0.json",
+   "sha256": "5367baff493412db5bbebede6fad9416dada3d7b59c0668e7e344fe6d226fc0c"
   },
   {
    "id": "com.houdini27.cleanlabels",
@@ -79,6 +99,16 @@
    "icon": "icons/com.houdini27.dockcustomizer.png"
   },
   {
+   "id": "com.houdini27.ersatz",
+   "name": "Ersatz",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "A jinsb-style port inspired by Skitty's Ersatz: replace configured text strings in supported UIKit labels system-wide.",
+   "section": "Text",
+   "file": "packages/com.houdini27.ersatz-1.0.json",
+   "sha256": "506b4493308a4629b4fe11f89b5b0ede612a47d04a373a7410d3c3972bc6b5b5"
+  },
+  {
    "id": "com.houdini27.floatingclock",
    "name": "FloatingClock",
    "version": "1.0",
@@ -101,6 +131,16 @@
    "icon": "icons/com.houdini27.foldercustomizer.png"
   },
   {
+   "id": "com.houdini27.folderflow",
+   "name": "FolderFlow",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customizes folder surface shape, opacity and icon grid scale.",
+   "section": "Folders",
+   "file": "packages/com.houdini27.folderflow-1.0.json",
+   "sha256": "f5015ce3d53ef4c8fac4511e8d927f4e8ffaf3c61c9bb577f4285dbe1e084e79"
+  },
+  {
    "id": "com.houdini27.iconshapes",
    "name": "IconShapes",
    "version": "1.0",
@@ -120,6 +160,26 @@
    "section": "Home Screen",
    "file": "packages/com.houdini27.iconify-1.0.json",
    "sha256": "c0b82856b28c4ed4540a04ff130042a91c392b9c62d380bd75af097927a96767"
+  },
+  {
+   "id": "com.houdini27.launchfx",
+   "name": "LaunchFX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjusts SpringBoard app icon animation duration where supported.",
+   "section": "Animations",
+   "file": "packages/com.houdini27.launchfx-1.0.json",
+   "sha256": "72061eb65aa2bdd12baa54315c706bb7bb5ca1fbee32734c1e2523c628d214c3"
+  },
+  {
+   "id": "com.houdini27.lockscreenx",
+   "name": "LockScreenX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Customizes recognized Lock Screen clock and date views.",
+   "section": "Lock Screen",
+   "file": "packages/com.houdini27.lockscreenx-1.0.json",
+   "sha256": "8dcf613949a1d426b5670c7b6b0d51658a4c1f8a8bf65ed7bb715791dcd78751"
   },
   {
    "id": "com.houdini27.mobilegoose",
@@ -165,6 +225,16 @@
    "sha256": "ef87f3514cfa0ae85c332c8f6920b51b98511e6fc735fdc2d8b9beb888ed1e3e"
   },
   {
+   "id": "com.houdini27.settingsplus",
+   "name": "SettingsPlus",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides selected Settings sections by matching their visible titles.",
+   "section": "Settings",
+   "file": "packages/com.houdini27.settingsplus-1.0.json",
+   "sha256": "454d1b425988f3ced1442d235305098f87432c21340bb4def1d650f65d1db36d"
+  },
+  {
    "id": "com.houdini27.springmotion",
    "name": "SpringMotion",
    "version": "1.0",
@@ -186,6 +256,16 @@
    "icon": "icons/com.houdini27.statusbarcustomizer.png"
   },
   {
+   "id": "com.houdini27.statusplus",
+   "name": "StatusPlus",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adds basic visibility and label controls for recognized status bar elements.",
+   "section": "Status Bar",
+   "file": "packages/com.houdini27.statusplus-1.0.json",
+   "sha256": "8eba3d7eb56e6b69269549e2622005c7ae9677dcf6b4c0647ed740281f38064c"
+  },
+  {
    "id": "com.houdini27.switcherplus",
    "name": "SwitcherPlus",
    "version": "1.0",
@@ -194,6 +274,16 @@
    "section": "Multitasking",
    "file": "packages/com.houdini27.switcherplus-1.0.json",
    "sha256": "970b1373abb3e3dea23dc3e473ecb31c781f1020d8e0f1d6e4b34d20cc6fcf9d"
+  },
+  {
+   "id": "com.houdini27.volumex",
+   "name": "VolumeX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Styles recognized system volume HUD views with a compact scale and opacity.",
+   "section": "Volume",
+   "file": "packages/com.houdini27.volumex-1.0.json",
+   "sha256": "c01dab6540542398e60c930a821c2f6f13a9e36768e844cdf8abfab5cbdf0f44"
   }
  ],
  "icon": "icon.png"

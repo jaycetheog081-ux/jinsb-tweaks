@@ -1,0 +1,26 @@
+{
+ "id": "com.houdini27.launchfx",
+ "name": "LaunchFX",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Adjusts SpringBoard app icon animation duration where supported.",
+ "section": "Animations",
+ "prefs": [
+  {
+   "key": "duration",
+   "title": "Animation duration",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.3,
+   "max": 2,
+   "step": 0.1
+  },
+  {
+   "key": "reduce",
+   "title": "Reduce launch animation",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// LaunchFX — timing adjustment for recognized icon animations.\nlet enabled=true;const targets=[\"SBIconView\",\"SBIconController\",\"SBIconImageView\"];\nfor(const n of targets){try{if(cls(n))hook(n,\"_animateIconToHomeScreen\",(s,o,...a)=>{if(!enabled)return o(...a);let d=Number(pref(\"duration\"))||1;if(pref(\"reduce\"))d=.35;try{UIView.setAnimationDuration_(d)}catch(e){}return o(...a)})}catch(e){}}\nonSwitch(s=>{enabled=s});\n"
+}

@@ -1,0 +1,32 @@
+{
+ "id": "com.houdini27.chargefx",
+ "name": "ChargeFX",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Customizes recognized charging overlay presentation and charging sound behavior.",
+ "section": "Charging",
+ "prefs": [
+  {
+   "key": "hideOverlay",
+   "title": "Hide charging overlay",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "overlayScale",
+   "title": "Overlay scale",
+   "kind": "slider",
+   "default": 1,
+   "min": 0.7,
+   "max": 1.3,
+   "step": 0.05
+  },
+  {
+   "key": "muteSound",
+   "title": "Mute charging sound",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// ChargeFX — guarded charging overlay and sound hooks.\nlet enabled=true,saved=[];\nconst targets=[\"SBUIFlashlightController\",\"SBChargingViewController\",\"SBCoverSheetPresentationManager\",\"SBPowerDownView\"];\nfunction apply(){if(!enabled)return;for(const n of targets){let a=[];try{a=views(n)||[]}catch(e){}for(const v of a){try{if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,hidden:!!v.isHidden(),transform:v.transform()});if(pref(\"hideOverlay\"))v.setHidden_(true);let z=Number(pref(\"overlayScale\"))||1;v.setTransform_(CGAffineTransformMakeScale(z,z))}catch(e){}}}}\nfunction restore(){for(const x of saved)try{x.v.setHidden_(x.hidden);x.v.setTransform_(x.transform)}catch(e){}saved=[]}\nfor(const n of targets)try{if(cls(n))hook(n,\"layoutSubviews\",(s,o)=>{let r=o();after(.04,apply);return r})}catch(e){}\ntry{if(cls(\"SpringBoard\"))hook(\"SpringBoard\",\"playChargingSound\",(s,o,...a)=>pref(\"muteSound\")?null:o(...a))}catch(e){}\napply();every(3,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});\n"
+}

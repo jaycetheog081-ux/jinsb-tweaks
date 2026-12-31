@@ -1,0 +1,35 @@
+{
+ "id": "com.houdini27.settingsplus",
+ "name": "SettingsPlus",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Hides selected Settings sections by matching their visible titles.",
+ "section": "Settings",
+ "prefs": [
+  {
+   "key": "hideAppleAccount",
+   "title": "Hide Apple Account row",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideNotifications",
+   "title": "Hide Notifications row",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hideGeneral",
+   "title": "Hide General row",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "hidePrivacy",
+   "title": "Hide Privacy & Security row",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// SettingsPlus — title-based row filtering, scoped to Settings only.\nlet enabled=true,saved=[];\nconst rules=[[\"Apple Account\",\"hideAppleAccount\"],[\"Notifications\",\"hideNotifications\"],[\"General\",\"hideGeneral\"],[\"Privacy & Security\",\"hidePrivacy\"]];\nfunction apply(){if(!enabled)return;let a=[];for(const n of [\"PSListController\",\"PSTableCell\",\"UITableViewCell\"]){try{a=a.concat(views(n)||[])}catch(e){}}for(const v of a){try{let t=\"\";try{t=String(v.textLabel().text()||\"\")}catch(e){}for(const [word,key] of rules){if(t===word&&pref(key)){if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,hidden:!!v.isHidden()});v.setHidden_(true)}}}catch(e){}}}\nfunction restore(){for(const x of saved)try{x.v.setHidden_(x.hidden)}catch(e){}saved=[]}\nfor(const n of [\"PSListController\",\"UITableViewCell\"])try{if(cls(n))hook(n,\"viewDidAppear:\",(s,o)=>{let r=o();after(.1,apply);return r})}catch(e){}\napply();every(4,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});\n"
+}
