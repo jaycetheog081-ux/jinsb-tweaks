@@ -1,9 +1,8 @@
-// GridMaster — guarded UIKit/SpringBoard styling hooks for iOS 27.
-let enabled=true;const saved=[];const targets=["SBIconListView"];
-function remember(v){for(const x of saved)if(x.view.isEqual_(v))return;let alpha=1,radius=0,transform=[1,0,0,1,0,0];try{alpha=Number(v.alpha());}catch(e){}try{radius=Number(v.layer().cornerRadius());}catch(e){}try{transform=v.transform();}catch(e){}saved.push({view:v,alpha,radius,transform});}
-function restore(){for(let i=saved.length-1;i>=0;i--){const x=saved[i];try{x.view.setAlpha_(x.alpha);x.view.layer().setCornerRadius_(x.radius);x.view.setTransform_(x.transform);}catch(e){}}saved.length=0;}
-function apply(){if(!enabled)return;for(const n of targets){let list;try{list=views(n);}catch(e){continue;}if(!list)continue;for(let i=0;i<list.length;i++){const v=list[i];try{remember(v);const l=v.layer();
-const sx=Math.max(.7,Math.min(1.2,Number(pref("scale"))||1));v.setTransform_(CGAffineTransformMakeScale(sx,sx));
-}catch(e){}}}}
-for(const n of targets){try{if(cls(n))hook(n,"layoutSubviews",(self,orig)=>{const out=orig();after(.03,apply);return out;});}catch(e){}}
-try{apply();every(2,apply);onPrefs(()=>{restore();apply();});onSwitch(s=>{enabled=s;if(s)apply();else restore();});}catch(e){}
+// GridMaster — conservative Home Screen icon-list scaling.
+let enabled=true,saved=[];
+const target="SBIconListView";
+function remember(v){if(saved.some(x=>x.v.isEqual_(v)))return;let t=[1,0,0,1,0,0];try{t=v.transform()}catch(e){}saved.push({v,t});}
+function restore(){for(const x of saved){try{x.v.setTransform_(x.t)}catch(e){}}saved=[];}
+function apply(){if(!enabled)return;const z=Math.max(.7,Math.min(1.2,Number(pref("scale"))||1));let list=[];try{list=views(target)||[]}catch(e){}for(const v of list){try{remember(v);v.setTransform_([z,0,0,z,0,0])}catch(e){}}}
+try{if(cls(target))hook(target,"layoutSubviews",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}
+apply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});
