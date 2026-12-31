@@ -4,7 +4,7 @@
   "version": "1.0",
   "author": "Houdini27",
   "section": "Charging",
-  "description": "Customizes recognized charging overlay presentation and charging sound behavior.",
+  "description": "Disabled placeholder: charging overlay selectors are not verified on iOS 27. No charging UI is modified.",
   "prefs": [
     {
       "key": "hideOverlay",
