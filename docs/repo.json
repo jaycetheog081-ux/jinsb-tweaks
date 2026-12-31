@@ -42,7 +42,7 @@
    "description": "Expose battery percentage and low-battery threshold preferences.",
    "section": "Status Bar",
    "file": "packages/com.houdini27.batterylab-1.0.json",
-   "sha256": "e537006a38de01fc50babd565cd3d765356fc616d6d0e4061e8744c40c3c0c8e"
+   "sha256": "1a21371f1f4e45e14e0a87990963e95e806f3956b60bc7b374a5285d8e30c01a"
   },
   {
    "id": "com.houdini27.batterypill",
