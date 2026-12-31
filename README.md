@@ -39,7 +39,7 @@ The stability pass removed repeated background polling from folder, dock, icon, 
 - **Bolders Reborn**, **ClassicFolders 2** and **FolderFlow** all modify folder views. Test only one at a time.
 - **Dock5** and **Solo** both affect dock presentation; use one at a time.
 
-## Solo port scope
+## Gravity port scope\n\nGravity is a conservative JavaScript adaptation: shaking toggles a transform-only drop animation on recognized `SBIconView` instances. It does not use a continuous motion sensor or UIKit dynamics, and it never changes icon frames or hierarchy. Shake activation depends on `SBHomeScreenWindow -motionEnded:withEvent:` existing on the target build.\n\n## KBPro port status\n\nKBPro 4.0.0 is a native keyboard UI tweak. The current external jinsb JavaScript API does not expose UIKit view construction or the native keyboard UI integration needed to create and wire its Select, Copy and Paste buttons. A JavaScript-only package cannot faithfully implement KBPro; do not publish a fake/stub package. The upstream release targets iOS 15 and later, rootful/rootless, and notched iPhones.\n\n## Solo port scope
 
 The original Solo is a full Home Screen redesign with a vertical dock, carousel, widgets, clock, media and shortcut pages. Its original implementation is not part of this JavaScript source. This source includes a conservative Solo-inspired dock styling port only; it does not reproduce the carousel, widgets, vertical dock controller or original unlock/page animations. [Official Solo feature listing](https://havoc.app/package/solo).
 
