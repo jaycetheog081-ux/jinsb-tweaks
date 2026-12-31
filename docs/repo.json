@@ -386,6 +386,16 @@
    "icon": "icons/com.houdini27.statusbarcustomizer.png"
   },
   {
+   "id": "com.houdini27.statuskit",
+   "name": "StatusKit",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hide common status bar groups on recognized status bar views.",
+   "section": "Status Bar",
+   "file": "packages/com.houdini27.statuskit-1.0.json",
+   "sha256": "574389d18bc148d3d7df01b9cecd490e0d1440fbca65d374019152cf9a547f1d"
+  },
+  {
    "id": "com.houdini27.statusplus",
    "name": "StatusPlus",
    "version": "1.0",
