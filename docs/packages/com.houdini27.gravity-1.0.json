@@ -1,0 +1,35 @@
+{
+ "id": "com.houdini27.gravity",
+ "name": "Gravity",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Shake to make Home Screen icons drop with a simple gravity-style animation. Shake again to restore them. Conservative transform-only implementation.",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "dropDistance",
+   "title": "Drop distance",
+   "kind": "slider",
+   "default": 180,
+   "min": 60,
+   "max": 420,
+   "step": 20
+  },
+  {
+   "key": "duration",
+   "title": "Fall duration",
+   "kind": "slider",
+   "default": 0.55,
+   "min": 0.2,
+   "max": 1.2,
+   "step": 0.05
+  },
+  {
+   "key": "rotation",
+   "title": "Rotate icons while falling",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// Gravity — conservative shake-triggered Home Screen icon drop.\n // Transform-only: never changes icon frames, centers, hierarchy or SpringBoard layout.\nlet enabled = true;\nlet fallen = false;\nlet animating = false;\nlet saved = [];\n\nfunction iconViews() {\n  try { return views(\"SBIconView\") || []; } catch (e) { return []; }\n}\n\nfunction remember(v) {\n  if (saved.some(x => x.v.isEqual_(v))) return;\n  try {\n    const t = v.transform();\n    if (Array.isArray(t) && t.length >= 6) saved.push({v, t});\n  } catch (e) {}\n}\n\nfunction restore() {\n  animating = false;\n  for (const x of saved) {\n    try { x.v.setTransform_(x.t); } catch (e) {}\n  }\n  saved = [];\n  fallen = false;\n}\n\nfunction setDrop(progress, distance, rotate) {\n  for (const x of saved) {\n    try {\n      const t = x.t;\n      const angle = rotate ? progress * 0.32 : 0;\n      const c = Math.cos(angle), s = Math.sin(angle);\n      const a = t[0], b = t[1], c0 = t[2], d = t[3];\n      const tx = t[4], ty = t[5] + distance * progress;\n      x.v.setTransform_([\n        a * c + b * s,\n        -a * s + b * c,\n        c0 * c + d * s,\n        -c0 * s + d * c,\n        tx, ty\n      ]);\n    } catch (e) {}\n  }\n}\n\nfunction fall() {\n  if (!enabled || fallen || animating) return;\n  saved = [];\n  for (const v of iconViews()) remember(v);\n  if (!saved.length) return;\n\n  const distance = Math.max(60, Math.min(420, Number(pref(\"dropDistance\")) || 180));\n  const duration = Math.max(0.2, Math.min(1.2, Number(pref(\"duration\")) || 0.55));\n  const rotate = !!pref(\"rotation\");\n  const steps = Math.max(8, Math.round(duration / 0.025));\n  let step = 0;\n  animating = true;\n\n  function tick() {\n    if (!enabled || !animating) return;\n    step++;\n    const p = Math.min(1, step / steps);\n    const eased = 1 - Math.pow(1 - p, 3);\n    setDrop(eased, distance, rotate);\n    if (p >= 1) {\n      animating = false;\n      fallen = true;\n      return;\n    }\n    after(duration / steps, tick);\n  }\n  after(0.01, tick);\n}\n\nfunction toggleGravity() {\n  if (!enabled) return;\n  if (fallen || animating) restore();\n  else fall();\n}\n\n// UIEventSubtypeMotionShake is 1. The hook is installed only when the\n// SpringBoard window class and selector exist on this OS build.\ntry {\n  if (cls(\"SBHomeScreenWindow\")) {\n    hook(\"SBHomeScreenWindow\", \"motionEnded:withEvent:\", (self, orig, motion, event) => {\n      const result = orig(motion, event);\n      if (Number(motion) === 1) toggleGravity();\n      return result;\n    });\n  } else {\n    log(\"Gravity: SBHomeScreenWindow unavailable; shake activation disabled on this build.\");\n  }\n} catch (e) {\n  log(\"Gravity: shake hook unavailable: \" + e);\n}\n\nonSwitch(state => {\n  enabled = state;\n  if (!enabled) restore();\n});\nonPrefs(() => {\n  if (fallen || animating) {\n    restore();\n    fall();\n  }\n});\nlog(\"Gravity loaded. Shake to drop icons; shake again to restore.\");\n"
+}

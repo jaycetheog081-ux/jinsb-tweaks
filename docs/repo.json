@@ -221,6 +221,16 @@
    "sha256": "142810789b862c7871d9c1a6147b6e9f097a3738f79a1332930d8ed563591d0e"
   },
   {
+   "id": "com.houdini27.gravity",
+   "name": "Gravity",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Shake to make Home Screen icons drop with a simple gravity-style animation. Shake again to restore them. Conservative transform-only implementation.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.gravity-1.0.json",
+   "sha256": "9a9173b7e1c5e539d89b8c9e6c3e34ffb001aeebb1c4cfd9401533f60000f432"
+  },
+  {
    "id": "com.houdini27.gridmaster",
    "name": "GridMaster",
    "version": "1.0",
