@@ -263,6 +263,16 @@
    "icon": "icons/com.houdini27.mobilegoose.png"
   },
   {
+   "id": "com.houdini27.multitaskx",
+   "name": "MultiTaskX",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Adjust app-switcher card opacity and corner radius.",
+   "section": "Multitasking",
+   "file": "packages/com.houdini27.multitaskx-1.0.json",
+   "sha256": "16588e9807780593de6e8b5de870e9c5d342d0d8dd818c84c5e525e9d4ff4ab2"
+  },
+  {
    "id": "com.houdini27.nobadges",
    "name": "NoBadges",
    "version": "1.0",
