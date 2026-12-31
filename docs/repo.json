@@ -22,7 +22,7 @@
    "description": "Disabled placeholder: a safe close-all implementation requires a verified iOS 27 app-dismissal API. No apps are terminated.",
    "section": "App Switcher",
    "file": "packages/com.houdini27.appkiller-1.0.json",
-   "sha256": "70da2ee4cad16c585c4a316aef5ed7c28f10b08ec046ecc8dfa6b630b781e57e"
+   "sha256": "2eb1b9fb39622126a547ff23d8e53d10fe1778306b9c4965fb467232c379b713"
   },
   {
    "id": "com.houdini27.applibraryplus",
@@ -84,7 +84,7 @@
    "description": "Disabled placeholder: charging overlay selectors are not verified on iOS 27. No charging UI is modified.",
    "section": "Charging",
    "file": "packages/com.houdini27.chargefx-1.0.json",
-   "sha256": "10e006be45ad06a2410fb87900d8f3c4410284d562473465470686988adad3c2"
+   "sha256": "7944ec34919c643d62f0f4d4c1e8966b2192eaafc3e3b772dc01873739cdb791"
   },
   {
    "id": "com.houdini27.cleanlabels",
@@ -353,7 +353,7 @@
    "section": "Safari",
    "app": "com.apple.mobilesafari",
    "file": "packages/com.houdini27.safariplus-1.0.json",
-   "sha256": "7166f55138d497d01ddfd023ef1ef46189839cc9b70f960bcc0fba437b2b2a36"
+   "sha256": "f057c92a46ba6b4eb7c966276207b1bdc8b45d1656e39a146aad4d985aaafd36"
   },
   {
    "id": "com.houdini27.settingsplus",

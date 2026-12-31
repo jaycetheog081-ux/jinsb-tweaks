@@ -5,19 +5,6 @@
  "author": "Houdini27",
  "description": "Disabled placeholder: a safe close-all implementation requires a verified iOS 27 app-dismissal API. No apps are terminated.",
  "section": "App Switcher",
- "prefs": [
-  {
-   "key": "closeAllEnabled",
-   "title": "Enable close-all action",
-   "kind": "switch",
-   "default": true
-  },
-  {
-   "key": "excludeCurrent",
-   "title": "Keep current app open",
-   "kind": "switch",
-   "default": true
-  }
- ],
+ "prefs": [],
  "script": "// AppKiller is intentionally disabled until a verified iOS 27 app-dismissal API is available.\n// It does not terminate applications or modify the app switcher.\nlog(\"AppKiller: no supported close-all action is installed.\");\n"
 }
