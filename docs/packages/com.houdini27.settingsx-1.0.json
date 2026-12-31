@@ -3,8 +3,9 @@
  "name": "SettingsX",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Customize Settings cell corner radius and separators on recognized cells.",
+ "description": "Settings cell appearance controls. Runs in Settings and must be injected from jinsb's Apps tab.",
  "section": "Settings",
+ "app": "com.apple.Preferences",
  "prefs": [
   {
    "key": "radius",
