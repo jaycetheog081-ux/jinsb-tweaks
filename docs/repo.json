@@ -32,17 +32,17 @@
    "description": "Tune App Library background and search presentation where supported.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.applibraryplus-1.0.json",
-   "sha256": "639c318082b395fb2d264e72c914fe45bbb84ccdac2135de37a9a2678f14bbac"
+   "sha256": "8d4548f2e1dc2af86330ad9b56712dc1e1169d9e5d7c1492bf89468d7f9dad23"
   },
   {
    "id": "com.houdini27.batterylab",
    "name": "BatteryLab",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Expose battery percentage and low-battery threshold preferences.",
+   "description": "Show or hide the status-bar battery percentage item.",
    "section": "Status Bar",
    "file": "packages/com.houdini27.batterylab-1.0.json",
-   "sha256": "1a21371f1f4e45e14e0a87990963e95e806f3956b60bc7b374a5285d8e30c01a"
+   "sha256": "0b5247320619303e9af9fa9df94761207de3b5d2011cf2a6b63da05da6077eee"
   },
   {
    "id": "com.houdini27.batterypill",
@@ -205,10 +205,10 @@
    "name": "GridMaster",
    "version": "1.0",
    "author": "Houdini27",
-   "description": "Adjust Home Screen icon grid spacing and layout margins on supported icon lists.",
+   "description": "Scale the Home Screen icon list. Spacing controls were removed because no verified iOS 27 spacing setter is exposed.",
    "section": "SpringBoard",
    "file": "packages/com.houdini27.gridmaster-1.0.json",
-   "sha256": "84a12b48199939b7c8c6d479b9b0168261d93737a1b74aa490d63f821ec4be12"
+   "sha256": "122ff7aec74909f9825a472568b473dbf93efc32fa0186c2dced59bfcab5fbd5"
   },
   {
    "id": "com.houdini27.iconshapes",

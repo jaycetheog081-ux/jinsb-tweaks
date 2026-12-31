@@ -3,27 +3,9 @@
  "name": "GridMaster",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Adjust Home Screen icon grid spacing and layout margins on supported icon lists.",
+ "description": "Scale the Home Screen icon list. Spacing controls were removed because no verified iOS 27 spacing setter is exposed.",
  "section": "SpringBoard",
  "prefs": [
-  {
-   "key": "horizontal",
-   "title": "Horizontal spacing",
-   "kind": "slider",
-   "default": 12,
-   "min": 0,
-   "max": 36,
-   "step": 1
-  },
-  {
-   "key": "vertical",
-   "title": "Vertical spacing",
-   "kind": "slider",
-   "default": 12,
-   "min": 0,
-   "max": 36,
-   "step": 1
-  },
   {
    "key": "scale",
    "title": "Icon scale",

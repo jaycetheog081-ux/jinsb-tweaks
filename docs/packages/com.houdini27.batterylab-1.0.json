@@ -3,7 +3,7 @@
  "name": "BatteryLab",
  "version": "1.0",
  "author": "Houdini27",
- "description": "Expose battery percentage and low-battery threshold preferences.",
+ "description": "Show or hide the status-bar battery percentage item.",
  "section": "Status Bar",
  "prefs": [
   {
@@ -11,15 +11,6 @@
    "title": "Show percentage",
    "kind": "switch",
    "default": true
-  },
-  {
-   "key": "lowAlert",
-   "title": "Low battery alert threshold",
-   "kind": "slider",
-   "default": 20,
-   "min": 5,
-   "max": 50,
-   "step": 5
   }
  ],
  "script": "// BatteryLab — control the battery icon and percentage item visibility.\nlet enabled=true,saved=[];\nconst groups=[[\"UIStatusBarBatteryItemView\",true],[\"UIStatusBarBatteryPercentItemView\",false]];\nfunction apply(){if(!enabled)return;for(const [n,isIcon] of groups){let list=[];try{list=views(n)||[]}catch(e){}for(const v of list){try{if(!saved.some(x=>x.v.isEqual_(v)))saved.push({v,h:!!v.isHidden()});v.setHidden_(isIcon?false:!pref(\"showPercent\"))}catch(e){}}}}\nfunction restore(){for(const x of saved){try{x.v.setHidden_(x.h)}catch(e){}}saved=[];}\nfor(const [n] of groups){try{if(cls(n))hook(n,\"layoutSubviews\",(s,o)=>{const r=o();after(.02,apply);return r})}catch(e){}}\napply();every(1.5,apply);onPrefs(()=>{restore();apply()});onSwitch(s=>{enabled=s;if(s)apply();else restore()});\n"
