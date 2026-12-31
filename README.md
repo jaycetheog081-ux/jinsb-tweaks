@@ -63,6 +63,12 @@ Upstream reference: [sahinkaa/VelvetLiquidGlass](https://github.com/sahinkaa/Vel
 
 SquareLock is an experimental iOS 27 jinsb adaptation that removes the rounded corners from the lock-screen cover-sheet view while the lock screen is presented or dismissed. It targets `CSCoverSheetView` and `SBLockScreenView`; exact class availability and behavior can vary by iOS build. The tweak has not been verified on-device.
 
+## Drift (experimental jinsb adaptation)
+
+This package adapts a small subset of Drift's dock visual effects: configurable edge fade and icon shrinking. It does **not** implement Drift's defining feature—an expanded, horizontally scrollable dock holding up to 50 apps/folders—or its floating in-app dock, reflection, haptics, or drag-to-scroll behavior. Those require deeper SpringBoard model and dock-container integration than this JavaScript source runtime currently exposes. It is not a drop-in replacement for the paid native Drift package and has not been device-tested.
+
+The original Drift is described as a scrollable dock with up to 50 apps/folders and additional effects. See the [release discussion](https://www.reddit.com/r/jailbreak/comments/1xn0jxd/drift_a_dock_with_room_for_all_your_favourite_apps/) and [1.1.0 feature announcement](https://www.reddit.com/r/jailbreak/comments/1xoc85j/drift_110_new_dock_effects_reflections_and_a/).
+
 ## Build
 
 ```sh
