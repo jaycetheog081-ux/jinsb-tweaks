@@ -1,0 +1,10 @@
+{
+ "id": "com.houdini27.nonewdots",
+ "name": "NoNewAppDots",
+ "version": "1.0",
+ "author": "Houdini27",
+ "description": "Hides the blue \"newly installed\" and \"recently updated\" dots next to Home Screen app names.",
+ "section": "Home Screen",
+ "prefs": [],
+ "script": "// NoNewAppDots - clear existing new/updated markers and keep their getters false.\nconst newly = always(\"SBApplication\", \"_isNewlyInstalled\", 0);\nconst updated = always(\"SBApplication\", \"_isRecentlyUpdated\", 0);\nlet on = true;\n\nfunction clearExisting() {\n  try {\n    const ctrl = cls(\"SBApplicationController\");\n    const center = ctrl && ctrl.sharedInstance();\n    const apps = center && center.allApplications();\n    if (apps) {\n      for (let i = 0; i < apps.length; i++) {\n        const app = apps[i];\n        try { if (app.respondsToSelector_(\"_setNewlyInstalled:\")) app._setNewlyInstalled_(false); } catch (e) {}\n        try { if (app.respondsToSelector_(\"_setRecentlyUpdated:\")) app._setRecentlyUpdated_(false); } catch (e) {}\n      }\n    }\n  } catch (e) { log(\"clear apps: \" + e); }\n  for (const icon of views(\"SBIconView\")) {\n    try { if (icon.respondsToSelector_(\"_updateLabelAccessoryView\")) icon._updateLabelAccessoryView(); } catch (e) {}\n  }\n}\n\nfunction apply(state) {\n  on = state;\n  newly(state);\n  updated(state);\n  if (state) clearExisting();\n}\n\napply(true);\nonPrefs(() => apply(on));\nonSwitch(state => apply(state));\n"
+}

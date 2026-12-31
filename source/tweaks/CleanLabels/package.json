@@ -1,0 +1,8 @@
+{
+  "id": "com.houdini27.cleanlabels",
+  "name": "CleanLabels",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Home Screen",
+  "description": "Hides app-name labels under Home Screen and Dock icons while keeping icons and badges."
+}

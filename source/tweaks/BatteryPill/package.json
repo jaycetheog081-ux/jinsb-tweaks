@@ -1,0 +1,13 @@
+{
+  "id": "com.houdini27.batterypill",
+  "name": "BatteryPill",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "Status",
+  "description": "A floating battery percentage pill with a charging bolt, over SpringBoard.",
+  "prefs": [
+    { "key": "size", "title": "Pill text size", "kind": "slider", "default": 20, "min": 14, "max": 38, "step": 2 },
+    { "key": "position", "title": "Position", "kind": "choice", "options": ["Top", "Bottom"], "default": "Top" },
+    { "key": "charging", "title": "Show charging bolt", "kind": "switch", "default": true }
+  ]
+}

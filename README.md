@@ -31,8 +31,11 @@ Pull to refresh, open **Houdini27 Tweaks**, install the tweaks you want, then en
 | **MobileGoose** | A goose emoji walks around SpringBoard with periodic HONK bubbles in a transparent overlay window. | Speed, goose size, HONK bubbles on/off |
 | **FloatingClock** | A rounded floating clock pill over SpringBoard. | Clock size, Top/Center/Bottom, seconds, 24-hour |
 | **NoBadges** | Hides the red notification badges on Home Screen and Dock icons. | — |
+| **NoNewAppDots** | Hides the blue newly-installed / recently-updated dots beside app names and clears existing ones. | — |
+| **CleanLabels** | Hides app-name labels under Home Screen and Dock icons while keeping icons and badges. | — |
+| **BatteryPill** | A rounded floating battery percentage pill with a charging bolt. | Text size, Top/Bottom, charging bolt |
 
-All three are SpringBoard JavaScript tweaks (no app injection) and use jinsb's normal tweak lifecycle, preferences and on/off cleanup.
+All tweaks are SpringBoard JavaScript tweaks (no app injection) and use jinsb's normal tweak lifecycle, preferences and on/off cleanup.
 
 ## Repository layout
 

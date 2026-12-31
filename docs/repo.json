@@ -1,7 +1,29 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Extra jinsb SpringBoard tweaks: MobileGoose, FloatingClock and NoBadges.",
+ "description": "Extra jinsb SpringBoard tweaks: MobileGoose, FloatingClock, BatteryPill, NoBadges, NoNewAppDots and CleanLabels.",
  "packages": [
+  {
+   "id": "com.houdini27.batterypill",
+   "name": "BatteryPill",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "A floating battery percentage pill with a charging bolt, over SpringBoard.",
+   "section": "Status",
+   "file": "packages/com.houdini27.batterypill-1.0.json",
+   "sha256": "0d8bcbf568bdc11c694b8fb9431da57ecef78f8b59c9403633fbcb6379e850c4",
+   "icon": "icons/com.houdini27.batterypill.png"
+  },
+  {
+   "id": "com.houdini27.cleanlabels",
+   "name": "CleanLabels",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides app-name labels under Home Screen and Dock icons while keeping icons and badges.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.cleanlabels-1.0.json",
+   "sha256": "e0fec5d13a118f55c15c1314079770a0aeed0a2a721eb4479042080607ca17fd",
+   "icon": "icons/com.houdini27.cleanlabels.png"
+  },
   {
    "id": "com.houdini27.floatingclock",
    "name": "FloatingClock",
@@ -34,6 +56,17 @@
    "file": "packages/com.houdini27.nobadges-1.0.json",
    "sha256": "0b30add744bba2c7dca45cf0c0d993c8c4c69686ce23f8563c16a62197e2daad",
    "icon": "icons/com.houdini27.nobadges.png"
+  },
+  {
+   "id": "com.houdini27.nonewdots",
+   "name": "NoNewAppDots",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "Hides the blue \"newly installed\" and \"recently updated\" dots next to Home Screen app names.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.nonewdots-1.0.json",
+   "sha256": "0ed0873b5d0f628b81b85923be6f90345b7e4c23575bd65c67ec88e318fbaa41",
+   "icon": "icons/com.houdini27.nonewdots.png"
   }
  ],
  "icon": "icon.png"
