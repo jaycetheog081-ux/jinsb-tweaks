@@ -69,14 +69,13 @@ This package adapts a small subset of Drift's dock visual effects: configurable 
 
 The original Drift is described as a scrollable dock with up to 50 apps/folders and additional effects. See the [release discussion](https://www.reddit.com/r/jailbreak/comments/1xn0jxd/drift_a_dock_with_room_for_all_your_favourite_apps/) and [1.1.0 feature announcement](https://www.reddit.com/r/jailbreak/comments/1xoc85j/drift_110_new_dock_effects_reflections_and_a/).
 
-## Jade Control Center (experimental adaptation)
+## Jade Control Center
 
-The **Jade Control Center** package is a limited JavaScript adaptation for the existing iOS Control Center. It styles recognized panel and module views, exposes corner-radius and opacity controls, and can hide the grabber or backdrop blur.
+Jade 0.2 builds a custom UIKit view hierarchy inside the recognized Control Center content host, with a Jade-inspired dark translucent panel, time/date header, connectivity tiles, brightness/volume sliders, media card, and utility modules. Its appearance is configurable through the package preferences.
 
-It is **not** the full native Jade replacement. The original Jade includes connectivity, brightness/audio, media, uptime, power, Bluetooth and weather modules, stock-module integration, theming/presets, and alternate bottom-corner presentation gestures. Those features require native Control Center controller integration and APIs not exposed by this jinsb JavaScript source. The adaptation has not been device-tested on iOS 27; unknown class names are skipped rather than force-created.
+This is a native-view visual port, not a complete functional clone yet: the connectivity tiles, media controls, power actions, Bluetooth-device list, and weather card are currently presentation elements. Brightness/volume sliders are currently visual controls and are not wired to system services. Bottom-corner presentation gestures, module drag/reordering, preset import/export, and full theming are not implemented. The target private Control Center host classes can vary across iOS builds, so this requires on-device testing before daily use.
 
-The native Jade 1.0.5 listing reports iOS 15.0–17.3 compatibility, so do not install its native package on iOS 27 expecting it to work. See [Chariz's Jade listing](https://chariz.com/buy/jade/) and [Jade feature overview](https://www.idownloadblog.com/2023/09/09/jade/).
-
+Upstream feature reference: [Jade on Chariz](https://chariz.com/buy/jade/).
 ## Build
 
 ```sh
