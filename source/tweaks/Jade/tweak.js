@@ -81,7 +81,7 @@ function build(host){
   try{
     const existing=installed.find(x=>{try{return x.host.isEqual_(host)}catch(e){return x.host===host}});
     if(existing){try{existing.root.setFrame_(host.bounds());host.bringSubviewToFront_(existing.root)}catch(e){}return;}
-    const bounds=host.bounds(), width=Number(bounds.size.width), height=Number(bounds.size.height);
+    const bounds=host.bounds(), width=Number(bounds[2]), height=Number(bounds[3]);
     if(width<200||height<300)return;
     try{
       const subs=host.subviews()||[];
@@ -137,7 +137,7 @@ function build(host){
       y+=66;
       addTile(root,"Weather","Current conditions",pad,y,width-pad*2,54,pref("moduleRadius")||22,false);
     }
-    installed.push({host,root});
+    if(pref("hideGrabber")!==false){\n      for(const grabberName of ["CCUIGrabberView","CCUIControlCenterGrabberView"]){\n        let grabbers=[];try{grabbers=views(grabberName)||[]}catch(e){}\n        for(const g of grabbers){try{g.setAlpha_(0)}catch(e){}}\n      }\n    }\n    installed.push({host,root});
   }catch(e){log("build UI failed",String(e))}
 }
 function apply(){
