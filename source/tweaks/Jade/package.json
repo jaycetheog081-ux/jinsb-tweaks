@@ -1,16 +1,19 @@
 {
   "id": "com.houdini27.jadecc",
   "name": "Jade Control Center",
-  "version": "0.1",
+  "version": "0.2",
   "author": "Houdini27",
   "section": "Control Center",
-  "description": "Experimental Jade-inspired Control Center styling for the jinsb JavaScript runtime on iOS 27.",
+  "description": "Native-view Jade-inspired Control Center interface for jinsb on iOS 27.",
   "prefs": [
-    {"key":"panelRadius","title":"Control Center corner radius","kind":"slider","default":28,"min":0,"max":48,"step":1},
-    {"key":"moduleRadius","title":"Module corner radius","kind":"slider","default":18,"min":0,"max":36,"step":1},
-    {"key":"backgroundOpacity","title":"Panel background opacity","kind":"slider","default":0.82,"min":0.2,"max":1,"step":0.05},
-    {"key":"moduleOpacity","title":"Module opacity","kind":"slider","default":0.92,"min":0.2,"max":1,"step":0.05},
-    {"key":"hideGrabber","title":"Hide grabber","kind":"switch","default":false},
-    {"key":"hideBackgroundBlur","title":"Hide background blur","kind":"switch","default":false}
+    {"key":"cornerRadius","title":"Panel corner radius","kind":"slider","default":30,"min":8,"max":48,"step":1},
+    {"key":"moduleRadius","title":"Module corner radius","kind":"slider","default":22,"min":8,"max":36,"step":1},
+    {"key":"backgroundOpacity","title":"Panel opacity","kind":"slider","default":0.88,"min":0.35,"max":1,"step":0.05},
+    {"key":"showClock","title":"Show time and date","kind":"switch","default":true},
+    {"key":"showConnectivity","title":"Show connectivity module","kind":"switch","default":true},
+    {"key":"showSliders","title":"Show brightness and volume","kind":"switch","default":true},
+    {"key":"showMedia","title":"Show media module","kind":"switch","default":true},
+    {"key":"showUtilities","title":"Show utility modules","kind":"switch","default":true},
+    {"key":"hideGrabber","title":"Hide stock grabber","kind":"switch","default":true}
   ]
 }
