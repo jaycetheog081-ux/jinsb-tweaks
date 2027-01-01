@@ -69,6 +69,14 @@ This package adapts a small subset of Drift's dock visual effects: configurable 
 
 The original Drift is described as a scrollable dock with up to 50 apps/folders and additional effects. See the [release discussion](https://www.reddit.com/r/jailbreak/comments/1xn0jxd/drift_a_dock_with_room_for_all_your_favourite_apps/) and [1.1.0 feature announcement](https://www.reddit.com/r/jailbreak/comments/1xoc85j/drift_110_new_dock_effects_reflections_and_a/).
 
+## Jade Control Center (experimental adaptation)
+
+The **Jade Control Center** package is a limited JavaScript adaptation for the existing iOS Control Center. It styles recognized panel and module views, exposes corner-radius and opacity controls, and can hide the grabber or backdrop blur.
+
+It is **not** the full native Jade replacement. The original Jade includes connectivity, brightness/audio, media, uptime, power, Bluetooth and weather modules, stock-module integration, theming/presets, and alternate bottom-corner presentation gestures. Those features require native Control Center controller integration and APIs not exposed by this jinsb JavaScript source. The adaptation has not been device-tested on iOS 27; unknown class names are skipped rather than force-created.
+
+The native Jade 1.0.5 listing reports iOS 15.0–17.3 compatibility, so do not install its native package on iOS 27 expecting it to work. See [Chariz's Jade listing](https://chariz.com/buy/jade/) and [Jade feature overview](https://www.idownloadblog.com/2023/09/09/jade/).
+
 ## Build
 
 ```sh
