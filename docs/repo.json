@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks. Includes SquareLock for squared lock-screen presentation and dismissal edges.",
+ "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks. Includes SquareLock for squared lock-screen presentation and dismissal edges, plus experimental Drift-inspired dock effects and Jade custom UIKit Control Center interface adaptation.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -169,6 +169,16 @@
    "sha256": "50409675a1b0498969d8dd728c98b862ef2b8c00d3dbffd7cfe5578addb63f8f"
   },
   {
+   "id": "com.houdini27.drift",
+   "name": "Drift",
+   "version": "0.1",
+   "author": "Houdini27",
+   "description": "Experimental Drift-inspired dock motion and edge effects for jinsb. Does not expand the stock dock capacity.",
+   "section": "Home Screen",
+   "file": "packages/com.houdini27.drift-0.1.json",
+   "sha256": "fd9069eff856ba98f3ae99126bccaa5b2e3c4ec36dea342a5e161aefec4ff014"
+  },
+  {
    "id": "com.houdini27.ersatz",
    "name": "Ersatz",
    "version": "1.0",
@@ -260,6 +270,16 @@
    "section": "Home Screen",
    "file": "packages/com.houdini27.iconify-1.0.json",
    "sha256": "c0603e3161eda8954d52f8be735f082880726988a12d2d5e11a7890c1c2138a8"
+  },
+  {
+   "id": "com.houdini27.jadecc",
+   "name": "Jade Control Center",
+   "version": "0.2",
+   "author": "Houdini27",
+   "description": "Native-view Jade-inspired Control Center interface for jinsb on iOS 27.",
+   "section": "Control Center",
+   "file": "packages/com.houdini27.jadecc-0.2.json",
+   "sha256": "9d67fcc1e6e8816603207da73d81cf2427030d1ccbfa3e6b785a67ae9217ca66"
   },
   {
    "id": "com.houdini27.keyflow",
