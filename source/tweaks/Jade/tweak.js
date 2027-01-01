@@ -79,6 +79,8 @@ function clearHost(host){
 function build(host){
   if(!enabled||!host)return;
   try{
+    const existing=installed.find(x=>{try{return x.host.isEqual_(host)}catch(e){return x.host===host}});
+    if(existing){try{existing.root.setFrame_(host.bounds());host.bringSubviewToFront_(existing.root)}catch(e){}return;}
     const bounds=host.bounds(), width=Number(bounds.size.width), height=Number(bounds.size.height);
     if(width<200||height<300)return;
     try{
