@@ -1,0 +1,49 @@
+{
+  "id": "com.houdini27.ios7controlcenter",
+  "name": "iOS 7 Control Center",
+  "version": "1.0",
+  "author": "Houdini27",
+  "section": "System",
+  "description": "iOS 7-style Control Center remake for jinsb.",
+  "prefs": [
+    {
+      "key": "blurStyle",
+      "title": "Blur style",
+      "kind": "choice",
+      "default": "light"
+    },
+    {
+      "key": "panelOpacity",
+      "title": "Panel tint",
+      "kind": "slider",
+      "default": 0.22,
+      "min": 0.05,
+      "max": 0.55,
+      "step": 0.05
+    },
+    {
+      "key": "showAirDrop",
+      "title": "Show AirDrop and AirPlay",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "showMedia",
+      "title": "Show music controls",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "showUtilities",
+      "title": "Show bottom shortcuts",
+      "kind": "switch",
+      "default": true
+    },
+    {
+      "key": "showGrabber",
+      "title": "Show bottom grabber",
+      "kind": "switch",
+      "default": true
+    }
+  ]
+}
