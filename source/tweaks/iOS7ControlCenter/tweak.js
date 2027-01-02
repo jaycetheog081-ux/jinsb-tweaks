@@ -64,7 +64,7 @@ function build(host){
   roots.push({host,root});
  }catch(e){log("iOS7CC build error",String(e))}
 }
-const hosts=["CCUIContentView","CCUIControlCenterView","CCUIControlCenterContainerView","CCUIMainViewController"];
+const hosts=["CCUIContentView","CCUIControlCenterView","CCUIControlCenterContainerView"];
 for(const name of hosts){try{if(cls(name))hook(name,"layoutSubviews",(self,orig)=>{const r=orig();after(.05,()=>build(self));return r})}catch(e){}}
 function apply(){for(const n of hosts){let a=[];try{a=views(n)||[]}catch(e){}for(const h of a)build(h)}}
 apply();
