@@ -1,6 +1,6 @@
 {
  "name": "Houdini27 Tweaks",
- "description": "Experimental iOS 27 jinsb source. Includes an experimental Velvet notification styling adaptation. Stability pass parks unsafe or unverified tweaks. Includes SquareLock for squared lock-screen presentation and dismissal edges, plus experimental Drift-inspired dock effects and Jade custom UIKit Control Center interface adaptation.",
+ "description": "Experimental iOS 27 jinsb source with classic iOS 7 Control Center remake, plus notification, dock and lock-screen adaptations.",
  "packages": [
   {
    "id": "com.houdini27.aboutcustomizer",
@@ -527,6 +527,16 @@
    "section": "Home Screen",
    "file": "packages/com.houdini27.ios6dock-1.0.json",
    "sha256": "28134ecdf55a00d1b1a295a3e027640d145b1f82c408b1f3cded5dada40016bc"
+  },
+  {
+   "id": "com.houdini27.ios7controlcenter",
+   "name": "iOS 7 Control Center",
+   "version": "1.0",
+   "author": "Houdini27",
+   "description": "iOS 7-style Control Center remake for jinsb.",
+   "section": "System",
+   "file": "packages/com.houdini27.ios7controlcenter-1.0.json",
+   "sha256": "e5daf32b6838a821a69dbb53f053389987e810248ffe80c5fd65e1a46eee3df7"
   }
  ],
  "icon": "icon.png"
