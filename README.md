@@ -83,3 +83,10 @@ python3 ../jinsb/tools/make_source.py source -o docs
 ```
 
 GitHub Actions rebuilds `docs/` when files in `source/` change.
+
+
+## iOS 7 Control Center
+
+**iOS 7 Control Center** recreates the classic translucent Control Center composition inside the recognized Control Center host: five circular quick-toggle-style buttons, brightness, Now Playing, AirDrop/AirPlay and the four bottom utility shortcuts. It uses UIKit blur where available and adapts the layout to the host bounds.
+
+This first release is a visual recreation. The toggle circles, media transport glyphs, AirDrop/AirPlay row and utility shortcuts are not yet connected to system services; the brightness slider currently displays the device brightness but is not yet wired to change it. The private Control Center host classes vary by iOS build, so test it by itself and disable it if the Control Center presentation misbehaves.
