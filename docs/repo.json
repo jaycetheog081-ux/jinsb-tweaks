@@ -536,7 +536,7 @@
    "description": "iOS 7-style Control Center remake for jinsb.",
    "section": "System",
    "file": "packages/com.houdini27.ios7controlcenter-1.0.json",
-   "sha256": "e5daf32b6838a821a69dbb53f053389987e810248ffe80c5fd65e1a46eee3df7"
+   "sha256": "8778e3e0e0979ff7d77f39f4ad902dc19bf19266531f172ddb209aa2e396d687"
   }
  ],
  "icon": "icon.png"
